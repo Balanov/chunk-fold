@@ -1,0 +1,2458 @@
+{
+  "tokenizer": "o200k_base · gpt-tokenizer 4.1.2",
+  "unit": "Full serialized UTF-8; groups sum the separate input and output token counts, including headers, dictionaries and references.",
+  "verdict": "Balanov/verdict@8a4dff142bf293b0ee17acf2c9cc2e138e33da99",
+  "console": "zerettezer/console-nn@8b6f0bbb4d0f4504915f0bf7071b4dd25c577058",
+  "groups": {
+    "demo": {
+      "files": 1,
+      "packed": 1,
+      "bytes": [
+        1181,
+        611
+      ],
+      "tokens": [
+        363,
+        222
+      ],
+      "verdictRows": 0,
+      "savedTokenPercent": 38.84
+    },
+    "no-repeat": {
+      "files": 1,
+      "packed": 0,
+      "bytes": [
+        121,
+        121
+      ],
+      "tokens": [
+        34,
+        34
+      ],
+      "verdictRows": 0,
+      "savedTokenPercent": 0
+    },
+    "instructions": {
+      "files": 1,
+      "packed": 1,
+      "bytes": [
+        2781,
+        746
+      ],
+      "tokens": [
+        552,
+        251
+      ],
+      "verdictRows": 0,
+      "savedTokenPercent": 54.53
+    },
+    "verdict-demo": {
+      "files": 1,
+      "packed": 1,
+      "bytes": [
+        1343,
+        737
+      ],
+      "tokens": [
+        414,
+        262
+      ],
+      "verdictRows": 3,
+      "savedTokenPercent": 36.71
+    },
+    "console-files": {
+      "files": 49,
+      "packed": 0,
+      "bytes": [
+        22044,
+        22044
+      ],
+      "tokens": [
+        6544,
+        6544
+      ],
+      "verdictRows": 0,
+      "savedTokenPercent": 0
+    },
+    "console-test": {
+      "files": 85,
+      "packed": 0,
+      "bytes": [
+        15519,
+        15519
+      ],
+      "tokens": [
+        4065,
+        4065
+      ],
+      "verdictRows": 0,
+      "savedTokenPercent": 0
+    },
+    "console-batch": {
+      "files": 1,
+      "packed": 0,
+      "bytes": [
+        17210,
+        17210
+      ],
+      "tokens": [
+        4550,
+        4550
+      ],
+      "verdictRows": 0,
+      "savedTokenPercent": 0
+    },
+    "repeated-pytest": {
+      "files": 1,
+      "packed": 1,
+      "bytes": [
+        13380,
+        1750
+      ],
+      "tokens": [
+        2820,
+        477
+      ],
+      "verdictRows": 0,
+      "savedTokenPercent": 83.09
+    },
+    "verdict-test": {
+      "files": 1,
+      "packed": 1,
+      "bytes": [
+        52478,
+        35259
+      ],
+      "tokens": [
+        15629,
+        11657
+      ],
+      "verdictRows": 192,
+      "savedTokenPercent": 25.41
+    },
+    "verdict-issue": {
+      "files": 1,
+      "packed": 0,
+      "bytes": [
+        1930,
+        1930
+      ],
+      "tokens": [
+        570,
+        570
+      ],
+      "verdictRows": 4,
+      "savedTokenPercent": 0
+    },
+    "tool-trace": {
+      "files": 1,
+      "packed": 1,
+      "bytes": [
+        59291,
+        19807
+      ],
+      "tokens": [
+        10217,
+        3695
+      ],
+      "verdictRows": 0,
+      "savedTokenPercent": 63.83
+    }
+  },
+  "cases": [
+    {
+      "group": "demo",
+      "name": "three-pids",
+      "folded": true,
+      "blocks": 1,
+      "refs": 3,
+      "bytes": [
+        1181,
+        611
+      ],
+      "tokens": [
+        363,
+        222
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "no-repeat",
+      "name": "unique",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        121,
+        121
+      ],
+      "tokens": [
+        34,
+        34
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "instructions",
+      "name": "eight-tasks",
+      "folded": true,
+      "blocks": 1,
+      "refs": 8,
+      "bytes": [
+        2781,
+        746
+      ],
+      "tokens": [
+        552,
+        251
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "verdict-demo",
+      "name": "three-row-batch",
+      "folded": true,
+      "blocks": 1,
+      "refs": 3,
+      "bytes": [
+        1343,
+        737
+      ],
+      "tokens": [
+        414,
+        262
+      ],
+      "byteExact": true,
+      "verdictRows": 3,
+      "allVerdictFieldsEqual": true
+    },
+    {
+      "group": "console-files",
+      "name": "logs/01-pip-install-success.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        1440,
+        1440
+      ],
+      "tokens": [
+        413,
+        413
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "logs/02-pytest-failure.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        1306,
+        1306
+      ],
+      "tokens": [
+        271,
+        271
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "logs/03-apt-block.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        819,
+        819
+      ],
+      "tokens": [
+        235,
+        235
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "logs/04-cargo-build-failure.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        1118,
+        1118
+      ],
+      "tokens": [
+        340,
+        340
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "logs/05-apt-upgrade-success.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        1356,
+        1356
+      ],
+      "tokens": [
+        469,
+        469
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "logs/06-ffmpeg-processing.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        1397,
+        1397
+      ],
+      "tokens": [
+        586,
+        586
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r01-make_openssl_missing.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        250,
+        250
+      ],
+      "tokens": [
+        84,
+        84
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r02-nvidia_nvml_mismatch.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        217,
+        217
+      ],
+      "tokens": [
+        64,
+        64
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r03-apt_lock.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        219,
+        219
+      ],
+      "tokens": [
+        62,
+        62
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r04-apt_unable_locate.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        144,
+        144
+      ],
+      "tokens": [
+        33,
+        33
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r05-docker_permission.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        308,
+        308
+      ],
+      "tokens": [
+        80,
+        80
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r06-git_push_rejected.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        504,
+        504
+      ],
+      "tokens": [
+        127,
+        127
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r07-npm_eresolve_react.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        505,
+        505
+      ],
+      "tokens": [
+        144,
+        144
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r08-python_flask_missing.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        194,
+        194
+      ],
+      "tokens": [
+        57,
+        57
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r09-pytest_assertion.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        724,
+        724
+      ],
+      "tokens": [
+        144,
+        144
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r10-cargo_borrow_moved.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        411,
+        411
+      ],
+      "tokens": [
+        123,
+        123
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r11-ssh_host_key_changed.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        488,
+        488
+      ],
+      "tokens": [
+        119,
+        119
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r12-systemctl_myapp_failed.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        207,
+        207
+      ],
+      "tokens": [
+        53,
+        53
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r13-kubectl_validation.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        300,
+        300
+      ],
+      "tokens": [
+        71,
+        71
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r14-terraform_lock.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        277,
+        277
+      ],
+      "tokens": [
+        98,
+        98
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r15-curl_ssl_cert.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        290,
+        290
+      ],
+      "tokens": [
+        68,
+        68
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r16-msbuild_cs0103.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        268,
+        268
+      ],
+      "tokens": [
+        91,
+        91
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r17-powershell_execution_policy.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        309,
+        309
+      ],
+      "tokens": [
+        76,
+        76
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r18-windows_pip_missing.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        118,
+        118
+      ],
+      "tokens": [
+        28,
+        28
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r19-npm_openssl_unsupported.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        305,
+        305
+      ],
+      "tokens": [
+        90,
+        90
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r20-windows_access_denied_hosts.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        106,
+        106
+      ],
+      "tokens": [
+        35,
+        35
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r21-windows_net_start_access.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        71,
+        71
+      ],
+      "tokens": [
+        20,
+        20
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r22-windows_get_content_missing.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        246,
+        246
+      ],
+      "tokens": [
+        74,
+        74
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/real/r23-winget_msstore_missing.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        179,
+        179
+      ],
+      "tokens": [
+        44,
+        44
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c01.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        460,
+        460
+      ],
+      "tokens": [
+        153,
+        153
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c02.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        435,
+        435
+      ],
+      "tokens": [
+        132,
+        132
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c03.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        307,
+        307
+      ],
+      "tokens": [
+        103,
+        103
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c04.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        315,
+        315
+      ],
+      "tokens": [
+        95,
+        95
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c05.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        339,
+        339
+      ],
+      "tokens": [
+        96,
+        96
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c06.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        287,
+        287
+      ],
+      "tokens": [
+        88,
+        88
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c07.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        325,
+        325
+      ],
+      "tokens": [
+        92,
+        92
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c08.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        410,
+        410
+      ],
+      "tokens": [
+        118,
+        118
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c09.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        517,
+        517
+      ],
+      "tokens": [
+        152,
+        152
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c10.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        398,
+        398
+      ],
+      "tokens": [
+        137,
+        137
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c11.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        480,
+        480
+      ],
+      "tokens": [
+        151,
+        151
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c12.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        350,
+        350
+      ],
+      "tokens": [
+        120,
+        120
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c13.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        448,
+        448
+      ],
+      "tokens": [
+        135,
+        135
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c14.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        378,
+        378
+      ],
+      "tokens": [
+        117,
+        117
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c15.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        361,
+        361
+      ],
+      "tokens": [
+        92,
+        92
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c16.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        503,
+        503
+      ],
+      "tokens": [
+        167,
+        167
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c17.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        290,
+        290
+      ],
+      "tokens": [
+        78,
+        78
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c18.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        413,
+        413
+      ],
+      "tokens": [
+        109,
+        109
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c19.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        492,
+        492
+      ],
+      "tokens": [
+        192,
+        192
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-files",
+      "name": "corpora/commands/c20.log",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        460,
+        460
+      ],
+      "tokens": [
+        118,
+        118
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0008",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        57,
+        57
+      ],
+      "tokens": [
+        8,
+        8
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0009",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        275,
+        275
+      ],
+      "tokens": [
+        71,
+        71
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0018",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        39,
+        39
+      ],
+      "tokens": [
+        6,
+        6
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0019",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        87,
+        87
+      ],
+      "tokens": [
+        21,
+        21
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0028",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        101,
+        101
+      ],
+      "tokens": [
+        23,
+        23
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0029",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        589,
+        589
+      ],
+      "tokens": [
+        144,
+        144
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0038",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        60,
+        60
+      ],
+      "tokens": [
+        15,
+        15
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0039",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        156,
+        156
+      ],
+      "tokens": [
+        61,
+        61
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0048",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        43,
+        43
+      ],
+      "tokens": [
+        7,
+        7
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0049",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        110,
+        110
+      ],
+      "tokens": [
+        47,
+        47
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0058",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        59,
+        59
+      ],
+      "tokens": [
+        13,
+        13
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0059",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        57,
+        57
+      ],
+      "tokens": [
+        8,
+        8
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0068",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        57,
+        57
+      ],
+      "tokens": [
+        11,
+        11
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0069",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        992,
+        992
+      ],
+      "tokens": [
+        207,
+        207
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0078",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        74,
+        74
+      ],
+      "tokens": [
+        30,
+        30
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0079",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        33,
+        33
+      ],
+      "tokens": [
+        5,
+        5
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0088",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        124,
+        124
+      ],
+      "tokens": [
+        30,
+        30
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0089",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        43,
+        43
+      ],
+      "tokens": [
+        15,
+        15
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0098",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        62,
+        62
+      ],
+      "tokens": [
+        16,
+        16
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0099",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        40,
+        40
+      ],
+      "tokens": [
+        6,
+        6
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0108",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        466,
+        466
+      ],
+      "tokens": [
+        139,
+        139
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0109",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        36,
+        36
+      ],
+      "tokens": [
+        9,
+        9
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0118",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        57,
+        57
+      ],
+      "tokens": [
+        14,
+        14
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0119",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        220,
+        220
+      ],
+      "tokens": [
+        96,
+        96
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0128",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        27,
+        27
+      ],
+      "tokens": [
+        11,
+        11
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0129",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        33,
+        33
+      ],
+      "tokens": [
+        12,
+        12
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0138",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        53,
+        53
+      ],
+      "tokens": [
+        10,
+        10
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0139",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        57,
+        57
+      ],
+      "tokens": [
+        8,
+        8
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0148",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        55,
+        55
+      ],
+      "tokens": [
+        10,
+        10
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0149",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        89,
+        89
+      ],
+      "tokens": [
+        17,
+        17
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0158",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        57,
+        57
+      ],
+      "tokens": [
+        8,
+        8
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0159",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        39,
+        39
+      ],
+      "tokens": [
+        9,
+        9
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0168",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        32,
+        32
+      ],
+      "tokens": [
+        5,
+        5
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0169",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        43,
+        43
+      ],
+      "tokens": [
+        7,
+        7
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0178",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        47,
+        47
+      ],
+      "tokens": [
+        11,
+        11
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0179",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        36,
+        36
+      ],
+      "tokens": [
+        11,
+        11
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0188",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        57,
+        57
+      ],
+      "tokens": [
+        8,
+        8
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0189",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        169,
+        169
+      ],
+      "tokens": [
+        46,
+        46
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0198",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        56,
+        56
+      ],
+      "tokens": [
+        8,
+        8
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/real-0199",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        26,
+        26
+      ],
+      "tokens": [
+        4,
+        4
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r01-make_openssl_missing",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        249,
+        249
+      ],
+      "tokens": [
+        83,
+        83
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r02-nvidia_nvml_mismatch",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        215,
+        215
+      ],
+      "tokens": [
+        63,
+        63
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r03-apt_lock",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        218,
+        218
+      ],
+      "tokens": [
+        62,
+        62
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r04-apt_unable_locate",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        143,
+        143
+      ],
+      "tokens": [
+        32,
+        32
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r05-docker_permission",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        307,
+        307
+      ],
+      "tokens": [
+        80,
+        80
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r06-git_push_rejected",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        503,
+        503
+      ],
+      "tokens": [
+        127,
+        127
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r07-npm_eresolve_react",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        504,
+        504
+      ],
+      "tokens": [
+        143,
+        143
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r08-python_flask_missing",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        193,
+        193
+      ],
+      "tokens": [
+        57,
+        57
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r09-pytest_assertion",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        723,
+        723
+      ],
+      "tokens": [
+        143,
+        143
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r10-cargo_borrow_moved",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        410,
+        410
+      ],
+      "tokens": [
+        122,
+        122
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r11-ssh_host_key_changed",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        487,
+        487
+      ],
+      "tokens": [
+        119,
+        119
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r12-systemctl_myapp_failed",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        206,
+        206
+      ],
+      "tokens": [
+        53,
+        53
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r13-kubectl_validation",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        299,
+        299
+      ],
+      "tokens": [
+        70,
+        70
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r14-terraform_lock",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        276,
+        276
+      ],
+      "tokens": [
+        97,
+        97
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r15-curl_ssl_cert",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        289,
+        289
+      ],
+      "tokens": [
+        68,
+        68
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r16-msbuild_cs0103",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        267,
+        267
+      ],
+      "tokens": [
+        91,
+        91
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r17-powershell_execution_policy",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        308,
+        308
+      ],
+      "tokens": [
+        75,
+        75
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r18-windows_pip_missing",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        117,
+        117
+      ],
+      "tokens": [
+        28,
+        28
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r19-npm_openssl_unsupported",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        304,
+        304
+      ],
+      "tokens": [
+        90,
+        90
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r20-windows_access_denied_hosts",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        105,
+        105
+      ],
+      "tokens": [
+        35,
+        35
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r21-windows_net_start_access",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        70,
+        70
+      ],
+      "tokens": [
+        20,
+        20
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r22-windows_get_content_missing",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        245,
+        245
+      ],
+      "tokens": [
+        73,
+        73
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/realex-r23-winget_msstore_missing",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        178,
+        178
+      ],
+      "tokens": [
+        43,
+        43
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0000",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        349,
+        349
+      ],
+      "tokens": [
+        106,
+        106
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0004",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        354,
+        354
+      ],
+      "tokens": [
+        85,
+        85
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0008",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        311,
+        311
+      ],
+      "tokens": [
+        75,
+        75
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0016",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        103,
+        103
+      ],
+      "tokens": [
+        29,
+        29
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0017",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        97,
+        97
+      ],
+      "tokens": [
+        31,
+        31
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0025",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        194,
+        194
+      ],
+      "tokens": [
+        66,
+        66
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0030",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        183,
+        183
+      ],
+      "tokens": [
+        46,
+        46
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0038",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        196,
+        196
+      ],
+      "tokens": [
+        45,
+        45
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0055",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        201,
+        201
+      ],
+      "tokens": [
+        55,
+        55
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0066",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        104,
+        104
+      ],
+      "tokens": [
+        30,
+        30
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0091",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        351,
+        351
+      ],
+      "tokens": [
+        79,
+        79
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0094",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        96,
+        96
+      ],
+      "tokens": [
+        28,
+        28
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0098",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        190,
+        190
+      ],
+      "tokens": [
+        47,
+        47
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0107",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        86,
+        86
+      ],
+      "tokens": [
+        23,
+        23
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0109",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        79,
+        79
+      ],
+      "tokens": [
+        21,
+        21
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0112",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        113,
+        113
+      ],
+      "tokens": [
+        29,
+        29
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0125",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        220,
+        220
+      ],
+      "tokens": [
+        62,
+        62
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0130",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        83,
+        83
+      ],
+      "tokens": [
+        25,
+        25
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0131",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        357,
+        357
+      ],
+      "tokens": [
+        86,
+        86
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0132",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        265,
+        265
+      ],
+      "tokens": [
+        61,
+        61
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0137",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        124,
+        124
+      ],
+      "tokens": [
+        30,
+        30
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-test",
+      "name": "held-out/curated-0146",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        134,
+        134
+      ],
+      "tokens": [
+        45,
+        45
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "console-batch",
+      "name": "85 sessions in one message",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        17210,
+        17210
+      ],
+      "tokens": [
+        4550,
+        4550
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "repeated-pytest",
+      "name": "ten copies of one public example",
+      "folded": true,
+      "blocks": 1,
+      "refs": 10,
+      "bytes": [
+        13380,
+        1750
+      ],
+      "tokens": [
+        2820,
+        477
+      ],
+      "byteExact": true
+    },
+    {
+      "group": "verdict-test",
+      "name": "192 synthetic rows, one JSONL batch",
+      "folded": true,
+      "blocks": 48,
+      "refs": 192,
+      "bytes": [
+        52478,
+        35259
+      ],
+      "tokens": [
+        15629,
+        11657
+      ],
+      "byteExact": true,
+      "verdictRows": 192,
+      "allVerdictFieldsEqual": true
+    },
+    {
+      "group": "verdict-issue",
+      "name": "4 issue regression rows, one JSONL batch",
+      "folded": false,
+      "blocks": 0,
+      "refs": 0,
+      "bytes": [
+        1930,
+        1930
+      ],
+      "tokens": [
+        570,
+        570
+      ],
+      "byteExact": true,
+      "verdictRows": 4,
+      "allVerdictFieldsEqual": true
+    },
+    {
+      "group": "tool-trace",
+      "name": "Mastra #26350 synthetic paired prompt trace",
+      "folded": true,
+      "blocks": 13,
+      "refs": 48,
+      "bytes": [
+        59291,
+        19807
+      ],
+      "tokens": [
+        10217,
+        3695
+      ],
+      "byteExact": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "exactRecoveries": 100,
+  "permutationUnit": "one controlled batch, 100 different positions, not 100 independent incidents",
+  "uniquePidCount": 100,
+  "exchangeTokenRange": [
+    364,
+    404
+  ],
+  "negativeControls": [
+    {
+      "name": "all identical errors",
+      "events": 99,
+      "groups": 1,
+      "reads": 0
+    },
+    {
+      "name": "two uncommon errors",
+      "events": 101,
+      "groups": 2,
+      "reads": 0
+    },
+    {
+      "name": "every message unique",
+      "events": 100,
+      "groups": 100,
+      "reads": 0
+    }
+  ],
+  "firstLinesOnlyTokens": 1300,
+  "rawCost": 17500,
+  "staleIdRejected": true
+}
