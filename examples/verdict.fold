@@ -1,0 +1,7 @@
+#!chunk-fold/1 0 1343 1 08FmHjrc2x0Idc7kGbzZjyLfdZNkD4yhT9AbujL7JIc
+@{1} 350
+","stderr":"StorageError: could not persist the current batch\n    at Storage.writeBatch (src/storage.mjs:184:21)\n    at Queue.flush (src/queue.mjs:92:11)\n    at async Worker.consume (src/worker.mjs:107:9)\n    at async Runtime.drain (src/runtime.mjs:61:15)\n    at async startConsumer (src/bootstrap.mjs:32:3)\n    at async main (src/cli.mjs:45:5)
+---
+{"pid":4312,"command":"node worker.mjs","exit_code":1,"stdout":"@{1}\ncause: disk full on volume A"}
+{"pid":5920,"command":"node worker.mjs","exit_code":137,"stdout":"@{1}\ncause: disk full on volume A"}
+{"pid":6118,"command":"node worker.mjs","exit_code":1,"stdout":"@{1}\ncause: disk full on volume B"}

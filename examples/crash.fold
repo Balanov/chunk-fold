@@ -1,0 +1,19 @@
+#!chunk-fold/1 0 1181 1 nQTSLWW4jULH5Tzcg5ByXHn-K8TVZo0SEocHhfCBo-I
+@{1} 332
+StorageError: could not persist the current batch
+    at Storage.writeBatch (src/storage.mjs:184:21)
+    at Queue.flush (src/queue.mjs:92:11)
+    at async Worker.consume (src/worker.mjs:107:9)
+    at async Runtime.drain (src/runtime.mjs:61:15)
+    at async startConsumer (src/bootstrap.mjs:32:3)
+    at async main (src/cli.mjs:45:5)
+---
+PID "4312" ended with code "1"
+@{1}
+cause: disk full on volume A
+PID "5920" ended with code "137"
+@{1}
+cause: disk full on volume A
+PID "6118" ended with code "1"
+@{1}
+cause: disk full on volume B

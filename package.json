@@ -1,0 +1,91 @@
+{
+  "name": "chunk-fold",
+  "version": "0.2.0",
+  "description": "Find the one different failure in 100 logs. Fold repeated stacks losslessly and retrieve the original event by ID. Runs locally.",
+  "author": "Anton Balanov (https://github.com/Balanov/)",
+  "license": "Apache-2.0",
+  "keywords": [
+    "cli",
+    "ai-agents",
+    "logs",
+    "stack-traces",
+    "deduplication",
+    "jsonl",
+    "developer-tools",
+    "offline"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "chunk-fold": "./triage.mjs"
+  },
+  "files": [
+    "100-failures.html",
+    "LICENSE",
+    "NOTICE",
+    "agent.mjs",
+    "build-demo.mjs",
+    "capture.mjs",
+    "chunks.mjs",
+    "console-bridge.mjs",
+    "console_bridge.py",
+    "controls.mjs",
+    "decision.mjs",
+    "fold.mjs",
+    "live.mjs",
+    "test.mjs",
+    "triage.mjs",
+    "triage.test.mjs",
+    "verdict.mjs",
+    "verify_console.py",
+    "examples/crash.fold",
+    "examples/crash.log",
+    "examples/live.fold",
+    "examples/live.log",
+    "examples/verdict.fold",
+    "examples/verdict.jsonl",
+    "incident/controls.json",
+    "incident/proof.json",
+    "incident/workers.fold",
+    "incident/workers.jsonl",
+    "results/measurements.json",
+    "vendor/o200k.mjs",
+    "vendor/tokenizer-LICENSE",
+    "vendor/verdict/LICENSE",
+    "vendor/verdict/verdict-q8.bin.b64",
+    "vendor/verdict/verdict.js",
+    "web/jetbrains-mono.OFL",
+    "web/jetbrains-mono.woff2.b64",
+    "web/outfit.OFL",
+    "web/outfit.woff2.b64",
+    "web/page.html",
+    "web/replay.js",
+    "web/style.css",
+    "web/local.js",
+    "vendor/ranks-0.mjs",
+    "vendor/ranks-40000.mjs",
+    "vendor/ranks-80000.mjs",
+    "vendor/ranks-120000.mjs",
+    "vendor/ranks-160000.mjs"
+  ],
+  "scripts": {
+    "demo": "node triage.mjs demo",
+    "test": "node --test test.mjs triage.test.mjs",
+    "build": "node build-demo.mjs",
+    "controls": "node controls.mjs"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "homepage": "https://balanov.github.io/chunk-fold/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Balanov/chunk-fold.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Balanov/chunk-fold/issues"
+  }
+}

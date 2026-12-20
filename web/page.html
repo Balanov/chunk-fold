@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="author" content="Anton Balanov">
+<meta name="description" content="100 SQLite imports failed with exit code 1. Find the odd one out with one read, then try your own JSONL locally. A log tool for AI agents by Anton Balanov.">
+<link rel="canonical" href="https://balanov.github.io/chunk-fold/">
+<meta property="og:type" content="website"><meta property="og:title" content="Chunk Fold — 100 failures. One outlier. One read.">
+<meta property="og:url" content="https://balanov.github.io/chunk-fold/"><meta property="og:description" content="Find the one different failure without sending 100 stacks to an AI agent. Try your JSONL in your browser.">
+<title>100 failures. One outlier. — Chunk Fold by Anton Balanov</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23274ee5' d='M2 2h28v7H2zM2 13h22v7H2zM2 24h13v6H2z'/%3E%3C/svg%3E">
+<style>/*STYLES*/</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 32 32"><path fill="currentColor" d="M2 2h28v7H2zM2 13h22v7H2zM2 24h13v6H2z"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c5 0 8 12 13 12h3M3 18h2c2 0 3-2 5-4M14 9c1-2 2-3 4-3h3m-3-3 3 3-3 3m0 6 3 3-3 3"/></symbol>
+</defs></svg>
+<header class="wrap mast"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Chunk Fold</a><nav aria-label="Sections"><a href="#cost">Token count</a><a href="#method">Method</a></nav><a class="outline" href="https://github.com/Balanov/chunk-fold" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#open"/></svg></a></header>
+<main id="top">
+<noscript>Open this local file in a browser with JavaScript enabled to explore the recorded batch.</noscript>
+<section class="wrap hero">
+  <div id="story" aria-live="polite">
+    <div class="credit">A local log tool by <a href="https://github.com/Balanov/" target="_blank" rel="noopener">Anton Balanov <svg class="icon" aria-hidden="true"><use href="#open"/></svg></a></div>
+    <h1 id="title">100 failures.<br><em>One outlier.</em></h1>
+    <p id="lead">All 100 SQLite imports exited with code 1. Which one failed differently? Find it without reading 100 stack traces.</p>
+    <code id="clue" hidden></code>
+    <a class="payoff" href="#cost" aria-label="See the token count for one lookup in the example"><strong id="raw"></strong><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><strong id="total"></strong><span>tokens for one lookup</span></a>
+    <div class="action"><button id="find" class="primary"><span>Find the outlier</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button id="extra" class="secondary">Try your own logs</button></div>
+    <div class="note" id="note">Recorded run · Click any numbered log to inspect it.</div>
+  </div>
+  <div class="panel">
+    <div class="panel-top"><div class="mono"><i></i>SQLite imports</div><button id="shuffle-btn"><svg class="icon" aria-hidden="true"><use href="#shuffle"/></svg>Shuffle tiles</button></div>
+    <div id="grid" role="group" aria-label="100 process records. Use arrow keys to move; Enter to inspect."></div>
+    <div class="panel-foot"><span id="hover">100 records</span><span id="exit">EXIT 1 × 100</span></div>
+  </div>
+</section>
+<div class="wrap toolkit"><button id="save"><svg class="icon" aria-hidden="true"><use href="#download"/></svg> Sample JSONL</button><button id="again">Try your own logs</button><a href="https://github.com/Balanov/chunk-fold#run-the-cli" target="_blank" rel="noopener">Run the CLI ↗</a></div>
+<section id="cost" class="band"><div class="wrap"><div class="split"><div><span class="eyebrow">SQLite example · o200k_base</span><h2>How much did<br>the reader need?</h2></div><p>Which process failed differently, and why? Chunk Fold reads all 100 logs locally. An agent gets the group counts and requests one original record by ID.</p></div>
+<div class="bars" id="bars"></div>
+<div class="tally"><div id="calculation"></div><button id="wire">Inspect the exchange <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+<p class="fine">The reversible packet restores every byte. The first-line scan keeps just the PID, exit code and first error line per process. One lookup returns a full record, not the whole batch. These are text counts, not a bill. No LLM was called.</p></div></section>
+<section class="wrap split method" id="method"><div><span class="eyebrow">Behind the replay</span><h2>Same label.<br>Different evidence.</h2><p>Both tools classified the original outputs. Neither one chose the outlier. Exact grouping found it, and the original record explains it.</p>
+<div class="model"><a href="https://github.com/Balanov/verdict" target="_blank" rel="noopener">Verdict ↗</a><span id="verdict"></span></div><div class="model"><a href="https://github.com/zerettezer/console-nn" target="_blank" rel="noopener">console-nn ↗</a><span id="console"></span></div></div>
+<div class="faq">
+<details open><summary>What did you actually run?</summary><p>100 separate Node.js processes wrote to in-memory SQLite databases. We deliberately supplied 99 duplicate emails and one null value. Each process returned 1. This replay includes all 100 captured outputs; the database and classifiers do not run in your browser.</p></details>
+<details><summary>Why does a single read work?</summary><p>Group by identical command, exit code, stdout and stderr. If exactly one group contains one event, request that event by its batch-specific ID. The other 99 records remain retrievable. The browser uses the CLI’s grouping and selection rule, not a preset PID.</p></details>
+<details><summary>What if the logs are all different?</summary><p>There is no unique answer. The rule abstains on all-identical, all-different and 99-to-2 controls. A full timestamp or a different path can split a group. In the earlier corpus test, none of 49 separate console logs got smaller. The 100-position check reorders one batch, not 100 independent incidents.</p></details>
+<details><summary>How can I verify the numbers?</summary><p>Download the JSONL and the record of the exchange. The count includes the tool description, index, one request and its full escaped JSON response. It excludes transport framing and the cost of building the local index.</p><p>With Node.js 22.18+ and the source bundle, run <code>node triage.mjs demo</code> to replay the exchange. For your own JSONL, start with <code>node triage.mjs --help</code>. Verdict is bundled. Live console-nn analysis needs a separate checkout and Python environment.</p><button class="text" id="evidence">Download proof.json</button></details>
+</div></section>
+</main><footer class="wrap"><span>Chunk Fold · Apache-2.0</span><a href="https://github.com/Balanov/" target="_blank" rel="noopener">Anton Balanov ↗</a><button id="legal">Credits</button></footer>
+<dialog id="modal" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="details"></div></dialog>
+<dialog id="lab" aria-labelledby="lab-title">
+  <div class="dialog-head"><h2 id="lab-title">Try your own logs</h2><button id="exit-lab" aria-label="Close and clear logs">×</button></div>
+  <p class="private"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Local only. No upload, no model calls. Closing clears this view.</p>
+  <div id="start-local">
+    <label for="jsonl" class="label">Paste JSONL or choose a file</label>
+    <p class="hint" id="limits">One event per line. Include pid, command and exit_code. Add stdout or stderr as strings. UTF-8 · up to 4 MiB and 4,096 events.</p>
+    <textarea id="jsonl" rows="6" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="limits" placeholder='{"pid":42,"command":"test","exit_code":1,"stderr":"timeout"}'></textarea>
+    <div class="file-actions"><input type="file" aria-label="Choose JSONL file" id="file" accept=".jsonl,.ndjson,.txt,.log,application/x-ndjson"><button id="sample">Use a 3-line example</button></div>
+    <p id="file-note" class="hint" aria-live="polite"></p>
+    <p class="error" id="error" role="alert" hidden></p>
+    <div class="lab-row"><button class="primary" id="analyze">Find groups <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button id="clear">Clear</button></div>
+    <p class="hint">Only identical commands, exit codes and output streams match. The browser reports a single outlier only if exactly one group has one event.</p>
+  </div>
+  <div id="local-result" hidden>
+    <div class="local-summary" tabindex="-1" id="local-focus"><span class="eyebrow" id="counts"></span><h3 id="outcome"></h3><p class="hint" id="reason"></p></div>
+    <div class="selectors"><label>Exact group<select id="group-select"></select></label><label>Event<select id="event-select"></select></label></div>
+    <section id="record" hidden><p id="local-id"></p><div id="local-streams"></div><details><summary>Original JSONL record</summary><pre id="original"></pre></details></section>
+    <div class="lab-row"><button class="outline" id="new-batch">New batch</button><button id="save-one" hidden>Save original JSONL ↓</button></div>
+  </div>
+</dialog>
+<script type="application/json" id="run">DATA_JSON</script>
+<script>/*APP*/</script>
+</body></html>
