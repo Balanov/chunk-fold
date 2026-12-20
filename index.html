@@ -1710,7 +1710,7 @@ function results(data) {
   const match = request ? sorted.find((x) => x.g.first.id === request.id) : null
   $('outcome').textContent = match ? 'One outlier: event #' + (match.g.members[0] + 1) : 'No single outlier'
   $('reason').textContent = match
-    ? 'Only this event has no exact match. Its original is shown below.'
+    ? 'Only this event has no exact match. Choose a group below to compare records.'
     : events.length === 1
       ? 'One event is not enough to compare. Select its group to inspect it.'
       : singles > 1
