@@ -121,6 +121,50 @@ test('offline replay contains only the checked public fixture, shared logic and 
   new Script(html.match(/<script>([\s\S]+?)<\/script>/)[1])
 })
 
+test('new cases change both the actual outlier and its diagnostic, with one consistent exchange per round', async () => {
+  const html = readFileSync(new URL('./100-failures.html', import.meta.url), 'utf8')
+  const data = JSON.parse(html.split('<script type="application/json" id="run">')[1].split('</script>')[0])
+  assert.ok(data.cases?.length >= 6, 'a cosmetic tile shuffle still has only one recording')
+  const { openCase, nextCase, resolveCase } = await import('./web/rounds.mjs')
+  const ids = new Set(),
+    positions = new Set(),
+    errors = new Set()
+  assert.equal(resolveCase(data.cases, 'sqlite', 0.91), 0)
+  assert.equal(resolveCase(data.cases, 'not-real', 0), 0)
+  assert.notEqual(resolveCase(data.cases, '', 0), resolveCase(data.cases, '', 0.95))
+  let at = 0
+  for (let n = 0; n < data.cases.length; n++) {
+    const c = data.cases[at],
+      round = openCase(c)
+    assert.equal(resolveCase(data.cases, c.key, 0), at)
+    const reference = buildIndex(Buffer.from(round.raw), () => c.proof.consoleNN)
+    const result = measureOne(reference)
+    assert.deepEqual(result, c.proof.run)
+    assert.deepEqual(round.request, result.request)
+    assert.deepEqual(reference.verdict, c.proof.verdict)
+    assert.equal(reference.namespace, c.proof.namespace)
+    assert.equal(reference.events.length, 100)
+    assert.ok(reference.events.every((e) => e.row.exit_code === 1))
+    assert.deepEqual(
+      result.summary.groups.map((g) => g.count),
+      [1, 99],
+    )
+    assert.equal(c.proof.inference.consoleEquivalent, 100)
+    assert.equal(pack(reference.input).after, c.proof.lossless.tokens)
+    assert.equal(round.items[round.outlier].record, result.response.record)
+    assert.equal(round.outlier + 1, c.proof.control.rareOrdinal)
+    ids.add(c.key)
+    positions.add(round.outlier)
+    errors.add(JSON.parse(result.response.record).stderr.split('\n')[0])
+    at = nextCase(at, data.cases.length)
+  }
+  for (const set of [ids, positions, errors]) assert.equal(set.size, data.cases.length)
+  assert.equal(at, 0)
+  const tampered = structuredClone(data.cases[1])
+  tampered.proof.run.request.id = data.proof.run.request.id
+  assert.throws(() => openCase(tampered))
+})
+
 test('shipped recording replays the real read_event exchange and the exact bytes', () => {
   const load = (f) => readFileSync(new URL('./incident/' + f, import.meta.url))
   const proof = JSON.parse(load('proof.json'))

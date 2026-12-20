@@ -68,7 +68,14 @@
     "vendor/ranks-40000.mjs",
     "vendor/ranks-80000.mjs",
     "vendor/ranks-120000.mjs",
-    "vendor/ranks-160000.mjs"
+    "vendor/ranks-160000.mjs",
+    "casebook.mjs",
+    "web/rounds.mjs",
+    "incident/json.json",
+    "incident/http.json",
+    "incident/gzip.json",
+    "incident/config.json",
+    "incident/urls.json"
   ],
   "scripts": {
     "demo": "node triage.mjs demo",

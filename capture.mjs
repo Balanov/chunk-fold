@@ -1,4 +1,5 @@
-// Optional: generate a fresh isolated SQLite incident. The run never uses any caller-supplied SQL or command text.
+import { casebook, isolatedWorker } from './casebook.mjs'
+// Optional: generate a fresh isolated incident. The run never uses any caller-supplied SQL or command text.
 import { spawnSync } from 'node:child_process'
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -15,8 +16,11 @@ const { values } = parseArgs({
     console: { type: 'string' },
     python: { type: 'string' },
     at: { type: 'string' },
+    case: { type: 'string', default: 'sqlite' },
   },
 })
+const spec = casebook.find((c) => c.key === values.case)
+if (!spec) throw Error('Choose --case ' + casebook.map((c) => c.key).join('|'))
 const number = values.at === undefined ? randomInt(1, 101) : Number(values.at)
 if (
   !values.out ||
@@ -26,26 +30,28 @@ if (
   (values.python && !values.console)
 )
   throw Error('node capture.mjs --out NEW_DIR [--at 1..100] [--console REPO --python PYTHON]')
-const worker = [
-  "const { DatabaseSync } = require('node:sqlite')",
-  "const db = new DatabaseSync(':memory:')",
-  "db.exec('CREATE TABLE users (email TEXT NOT NULL UNIQUE)')",
-  "const insert = db.prepare('INSERT INTO users (email) VALUES (?)')",
-  "insert.run('example@local.invalid')",
-  'function insertUser(row) { insert.run(row.email) }',
-  'function importBatch(rows) { for (const row of rows) insertUser(row) }',
-  'function main() {',
-  "  const email = process.env.NULL_FIELD === 'yes' ? null : 'example@local.invalid'",
-  '  importBatch([{email}])',
-  '}',
-  'try { main() } catch (e) { console.error(e.stack); process.exitCode = 1 } finally { db.close() }',
-].join('\n')
+const worker = spec.code
+  ? isolatedWorker(spec)
+  : [
+      "const { DatabaseSync } = require('node:sqlite')",
+      "const db = new DatabaseSync(':memory:')",
+      "db.exec('CREATE TABLE users (email TEXT NOT NULL UNIQUE)')",
+      "const insert = db.prepare('INSERT INTO users (email) VALUES (?)')",
+      "insert.run('example@local.invalid')",
+      'function insertUser(row) { insert.run(row.email) }',
+      'function importBatch(rows) { for (const row of rows) insertUser(row) }',
+      'function main() {',
+      "  const email = process.env.NULL_FIELD === 'yes' ? null : 'example@local.invalid'",
+      '  importBatch([{email}])',
+      '}',
+      'try { main() } catch (e) { console.error(e.stack); process.exitCode = 1 } finally { db.close() }',
+    ].join('\n')
 const dir = values.out
 mkdirSync(dir)
 const rows = []
 for (let n = 1; n <= 100; n++) {
   const env = process.platform === 'win32' ? { SystemRoot: process.env.SystemRoot } : {}
-  env.NULL_FIELD = n === number ? 'yes' : 'no'
+  env[spec.code ? 'RARE' : 'NULL_FIELD'] = n === number ? 'yes' : 'no'
   const child = spawnSync(process.execPath, ['--no-warnings', '-'], {
     env,
     windowsHide: true,
@@ -55,10 +61,9 @@ for (let n = 1; n <= 100; n++) {
   })
   assert.ifError(child.error)
   assert.equal(child.status, 1)
-  const cause = n === number ? 'NOT NULL' : 'UNIQUE'
   assert.ok(
-    child.stderr.includes(cause + ' constraint failed: users.email'),
-    'Unexpected SQLite result: ' + n,
+    child.stderr.includes(spec.markers[n === number ? 1 : 0]),
+    'Unexpected ' + spec.key + ' result: ' + n,
   )
   assert.ok(!child.stderr.includes(process.cwd()), 'Workspace path detected')
   rows.push(
@@ -83,7 +88,7 @@ assert.deepEqual(
   [1, 99],
 )
 assert.equal(run.response.record, rows[number - 1])
-assert.ok(JSON.parse(run.response.record).stderr.includes('NOT NULL constraint failed: users.email'))
+assert.ok(JSON.parse(run.response.record).stderr.includes(spec.markers[1]))
 // Check cached predictions against classifying all events, without reusing the cache.
 const fullVerdict = predictRows(raw.toString())
 const fullConsole = classify?.(index.events.map((e) => e.row.stderr))
@@ -98,8 +103,7 @@ const proof = {
   version: 1,
   node: process.version,
   platform: process.platform,
-  scenario:
-    '100 controlled Node processes, independent SQLite memory databases. One null email, 99 duplicates.',
+  scenario: spec.story,
   control: {
     rareOrdinal: number,
     exit: 1,
@@ -123,7 +127,27 @@ const proof = {
   consoleNN: index.neural ?? null,
   run,
 }
+// Store each distinct output once; reject this representation unless it reconstructs every original byte.
+const outputs = index.groups.map((g) => g.first.row.stderr)
+const events = index.events.map(({ row }) => [row.pid, outputs.indexOf(row.stderr)])
+const replay = { outputs, events, proof }
+assert.equal(
+  events
+    .map(
+      ([pid, i]) =>
+        JSON.stringify({
+          pid,
+          command: 'node --no-warnings -',
+          exit_code: 1,
+          stdout: '',
+          stderr: outputs[i],
+        }) + '\n',
+    )
+    .join(''),
+  raw.toString(),
+)
 for (const [file, content] of [
+  ['replay.json', JSON.stringify(replay, null, 2) + '\n'],
   ['workers.jsonl', raw],
   ['workers.fold', compressed.data],
   ['proof.json', JSON.stringify(proof, null, 2) + '\n'],

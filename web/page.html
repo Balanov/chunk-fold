@@ -4,11 +4,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="author" content="Anton Balanov">
-<meta name="description" content="100 SQLite imports failed with exit code 1. Find the odd one out with one read, then try your own JSONL locally. A log tool for AI agents by Anton Balanov.">
+<meta name="description" content="Find unusual failures in JSONL logs, fold repeated stack traces losslessly and retrieve original tool output by ID. Try six local demos or run the Node.js CLI.">
 <link rel="canonical" href="https://balanov.github.io/chunk-fold/">
-<meta property="og:type" content="website"><meta property="og:title" content="Chunk Fold — 100 failures. One outlier. One read.">
-<meta property="og:url" content="https://balanov.github.io/chunk-fold/"><meta property="og:description" content="Find the one different failure without sending 100 stacks to an AI agent. Try your JSONL in your browser.">
-<title>100 failures. One outlier. — Chunk Fold by Anton Balanov</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Chunk Fold">
+<meta property="og:title" content="100 failures. One outlier. Find it with Chunk Fold.">
+<meta property="og:url" content="https://balanov.github.io/chunk-fold/"><meta property="og:description" content="Find unusual failures in JSONL logs, fold repeated stack traces losslessly and retrieve original tool output by ID. Try six local demos or run the Node.js CLI.">
+<meta property="og:image" content="https://opengraph.githubassets.com/1/Balanov/chunk-fold">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="Chunk Fold by Anton Balanov on GitHub">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Chunk Fold — JSONL Log Deduplication for AI Agents and CI"><meta name="twitter:description" content="Find unusual failures in JSONL logs, fold repeated stack traces losslessly and retrieve original tool output by ID. Try six local demos or run the Node.js CLI."><meta name="twitter:image" content="https://opengraph.githubassets.com/1/Balanov/chunk-fold">
+<title>Chunk Fold — JSONL Log Deduplication for AI Agents and CI</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chunk Fold","url":"https://balanov.github.io/chunk-fold/","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"Find unusual failures in JSONL logs, fold repeated stack traces losslessly and retrieve original tool output by ID. Try six local demos or run the Node.js CLI.","author":{"@type":"Person","name":"Anton Balanov","url":"https://github.com/Balanov/"},"license":"https://www.apache.org/licenses/LICENSE-2.0","softwareRequirements":"A modern browser for the web demo or Node.js 22.18+ for the CLI","installUrl":"https://www.npmjs.com/package/chunk-fold","sameAs":["https://github.com/Balanov/chunk-fold"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23274ee5' d='M2 2h28v7H2zM2 13h22v7H2zM2 24h13v6H2z'/%3E%3C/svg%3E">
 <style>/*STYLES*/</style></head>
 <body>
@@ -24,17 +29,17 @@
 <noscript>Open this local file in a browser with JavaScript enabled to explore the recorded batch.</noscript>
 <section class="wrap hero">
   <div id="story" aria-live="polite">
-    <div class="credit">A local log tool by <a href="https://github.com/Balanov/" target="_blank" rel="noopener">Anton Balanov <svg class="icon" aria-hidden="true"><use href="#open"/></svg></a></div>
+    <div class="credit">Local log deduplication by <a href="https://github.com/Balanov/" target="_blank" rel="noopener">Anton Balanov <svg class="icon" aria-hidden="true"><use href="#open"/></svg></a></div>
     <h1 id="title">100 failures.<br><em>One outlier.</em></h1>
-    <p id="lead">Both classifiers flagged all 100 SQLite imports as failures. Chunk Fold compares the output locally so an agent can read just the one log that differs.</p>
+    <p id="lead">Compare 100 failed jobs locally. Find the one different error and retrieve its original stack without sending all 100 logs to an AI agent.</p>
     <code id="clue" hidden></code>
     <a class="payoff" href="#cost" aria-label="See the token count for one lookup in the example"><strong id="raw"></strong><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><strong id="total"></strong><span>tokens for one lookup</span></a>
     <div class="action"><button id="find" class="primary"><span>Find the outlier</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button id="extra" class="secondary">Try your own logs</button></div>
     <div class="note" id="note">Select a tile to inspect a log, or let Chunk Fold find the exception.</div>
   </div>
   <div class="panel">
-    <div class="panel-top"><div class="mono"><i></i>Recorded run</div><button id="shuffle-btn"><svg class="icon" aria-hidden="true"><use href="#shuffle"/></svg>Shuffle tiles</button></div>
-    <div class="classifiers" role="group" aria-label="Recorded classifications for these 100 imports">
+    <div class="panel-top"><label class="case-label"><span id="case-no">Case</span><select id="case-menu" aria-label="Choose a recorded case"></select></label><button id="next-case"><svg class="icon" aria-hidden="true"><use href="#shuffle"/></svg>New case</button></div>
+    <div class="classifiers" role="group" aria-label="Recorded classifications for these 100 jobs">
       <div class="model"><a href="https://github.com/Balanov/verdict" target="_blank" rel="noopener">Verdict ↗</a><span id="verdict"></span></div>
       <div class="model"><a href="https://github.com/zerettezer/console-nn" target="_blank" rel="noopener">console-nn ↗</a><span id="console"></span></div>
     </div>
@@ -43,20 +48,26 @@
     <div class="panel-foot"><span id="hover">100 records</span><span id="exit">EXIT 1 × 100</span></div>
   </div>
 </section>
-<div class="wrap toolkit"><button id="save"><svg class="icon" aria-hidden="true"><use href="#download"/></svg> Sample JSONL</button><button id="again">Try your own logs</button><a href="https://github.com/Balanov/chunk-fold#run-the-cli" target="_blank" rel="noopener">Run the CLI ↗</a></div>
+<div class="wrap toolkit"><button id="case-link">Copy case link</button><input id="manual-link" aria-label="Link to this public example" readonly hidden><button id="save"><svg class="icon" aria-hidden="true"><use href="#download"/></svg> Case JSONL</button><button id="again">Try your own logs</button><a href="https://github.com/Balanov/chunk-fold#run-the-cli" target="_blank" rel="noopener">Run the CLI ↗</a></div>
+<section class="wrap use-cases" id="cases" aria-labelledby="cases-title">
+  <h2 id="cases-title">Find the outlier in six recorded cases</h2>
+  <p>Each case has a different error and a different answer. Choose one to replay it, or share its link with a teammate.</p>
+  <div class="case-links"><a href="?case=sqlite">SQLite imports</a><a href="?case=json">JSON parsing</a><a href="?case=http">API tests</a><a href="?case=gzip">Archive checks</a><a href="?case=config">Build settings</a><a href="?case=urls">URL validation</a></div>
+</section>
 <section class="wrap how" id="method" aria-labelledby="how-title">
   <span class="eyebrow">How it works</span>
   <h2 id="how-title">Same label. Different errors.</h2>
   <ol class="steps">
-    <li><h3>Did it fail?</h3><p>Verdict uses the command, exit code and output. console-nn reads the console text. Both flagged every import as a failure. That tells you the status, not which error was unusual.</p></li>
+    <li><h3>Did it fail?</h3><p id="class-text">Verdict uses the command, exit code and output. console-nn reads the console text. The recorded labels tell you the status, not necessarily the cause.</p></li>
     <li><h3>What repeated?</h3><p>Chunk Fold compares the command, exit code, standard output and error output locally. Here, 99 records match exactly on those fields. One stands alone. Neither classifier chose it.</p></li>
     <li><h3>What was different?</h3><p>The agent gets group counts and IDs. It asks for the one unmatched record with <code>read_event</code>. The original error and full stack come back together. The other 99 stay available.</p></li>
   </ol>
 </section>
-<section id="cost" class="band"><div class="wrap"><div class="split"><div><span class="eyebrow">SQLite example · o200k_base</span><h2>How much text<br>reaches the agent?</h2></div><p>For this one question, compare sending all the logs with sending a short index and fetching a single original. The reversible packet is a separate way to keep the whole batch.</p></div>
+<section id="cost" class="band"><div class="wrap"><div class="split"><div><span class="eyebrow"><span id="case-cost">Recorded example · o200k_base</span></span><h2>How much text<br>reaches the agent?</h2></div><p>For this one question, compare sending all the logs with sending a short index and fetching a single original. The reversible packet is a separate way to keep the whole batch.</p></div>
 <div class="bars" id="bars"></div>
 <div class="tally"><div id="calculation"></div><button id="wire">Inspect the exchange <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
-<p class="fine">The first-line baseline keeps the process ID, exit code and first error line of every import. Only the reversible packet restores the entire batch. These are token counts for serialized text, not a bill. No LLM was called.</p></div></section>
+<p class="fine">The first-line baseline keeps the process ID, exit code and first error line of every job. Only the reversible packet restores the entire batch. These are token counts for serialized text, not a bill. No LLM was called.</p></div></section>
+<section class="wrap run-cli" id="cli" aria-labelledby="cli-head"><div><h2 id="cli-head">Deduplicate logs from the command line</h2><p>Run the original SQLite example with Node.js 22.18+. Group repeated JSONL tool results, retrieve one original by ID, or pack plain-text CI logs without losing any bytes.</p></div><div><pre>npx chunk-fold@0.2.0 demo</pre><a href="https://www.npmjs.com/package/chunk-fold" target="_blank" rel="noopener">npm package ↗</a> · <a href="https://github.com/Balanov/chunk-fold#run-the-cli" target="_blank" rel="noopener">CLI examples ↗</a></div></section>
 <section class="wrap split fold-demo" id="fold" aria-labelledby="fold-title">
   <div><span class="eyebrow">Lossless folding · a second example</span><h2 id="fold-title">Three entries.<br>One shared stack.</h2>
     <p>A CI retry, a build step or an agent tool can print the same stack trace again and again. Even when the full records differ, the CLI can store the repeated block once.</p>
@@ -70,12 +81,12 @@
     <p>Unpacking replaces each reference with the original stack. The byte count includes the header and dictionary.</p>
   </div>
 </section>
-<section class="wrap split method" id="notes"><div><span class="eyebrow">About the data</span><h2>Check the run.</h2><p>The SQLite example replays a recorded test. The token counts describe that run, not your own logs. Try a local file to see how your records group together.</p><button class="text" id="local-more">Try your own logs →</button></div>
+<section class="wrap split method" id="notes"><div><span class="eyebrow">About the data</span><h2>Check the run.</h2><p>Each case replays 100 real Node.js processes with deliberately chosen inputs. Numbers describe only the selected case. Your own JSONL stays in this browser.</p><button class="text" id="local-more">Try your own logs →</button></div>
 <div class="faq">
-<details open><summary>What did you actually run?</summary><p>We ran 100 SQLite imports in separate Node.js processes, each with its own in-memory database. We supplied 99 duplicate emails and one null value. Every import exited with code 1. These are recorded classifications, not models running in your browser.</p></details>
-<details><summary>Does the process ID matter?</summary><p>No two imports need to share a process ID. The JSONL format requires a pid field, but grouping ignores it. An event ID identifies the batch and the record’s position, so even a reused process ID cannot mix up two records. Plain-text folding does not require IDs at all.</p></details>
-<details><summary>What if the logs are all different?</summary><p>There is no unique answer. The rule abstains on all-identical, all-different and 99-to-2 controls. A full timestamp or a different path can split a group. In the earlier corpus test, none of 49 separate console logs got smaller. The 100-position check reorders one batch, not 100 independent incidents.</p></details>
-<details><summary>How can I verify the numbers?</summary><p>Download the JSONL and the record of the exchange. The count includes the tool description, index, one request and its full escaped JSON response. It excludes transport framing and the cost of building the local index.</p><p>With Node.js 22.18+ and the source bundle, run <code>node triage.mjs demo</code> to replay the exchange. For your own JSONL, start with <code>node triage.mjs --help</code>. Verdict is bundled. Live console-nn analysis needs a separate checkout and Python environment.</p><button class="text" id="evidence">Download proof.json</button></details>
+<details open><summary>What did you actually run?</summary><p id="case-story">Six recorded runs cover SQLite imports, JSON parsing, API tests, gzip archives, build settings and URL validation.</p></details>
+<details><summary>Does the process ID matter?</summary><p>Different jobs can share a process ID. The JSONL format requires a pid field, but grouping ignores it. An event ID identifies the batch and the record’s position, so even a reused process ID cannot mix up two records. Plain-text folding does not require IDs at all.</p></details>
+<details><summary>What if the logs are all different?</summary><p>There is no unique answer. The rule abstains on all-identical, all-different and 99-to-2 controls. A full timestamp or a different path can split a group. In the earlier corpus test, none of 49 separate console logs got smaller. The separate 100-position control reorders the original SQLite run.</p></details>
+<details><summary>How can I verify the numbers?</summary><p>Download the JSONL and the record of the exchange. The count includes the tool description, index, one request and its full escaped JSON response. It excludes transport framing and the cost of building the local index.</p><p>Run <code>npx chunk-fold@0.2.0 demo</code> with Node.js 22.18+ for the original SQLite case. For any other case, download its JSONL and proof here. For your own JSONL, start with <code>node triage.mjs --help</code>. Verdict is bundled. Live console-nn analysis needs a separate checkout and Python environment.</p><button class="text" id="evidence">Download case proof</button></details>
 </div></section>
 </main><footer class="wrap"><span>Chunk Fold · Apache-2.0</span><a href="https://github.com/Balanov/" target="_blank" rel="noopener">Anton Balanov ↗</a><button id="legal">Credits</button></footer>
 <dialog id="modal" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="details"></div></dialog>

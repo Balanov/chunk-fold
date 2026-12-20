@@ -1,0 +1,628 @@
+{
+  "outputs": [
+    "Error: incorrect header check\n    at genericNodeError (node:internal/errors:999:15)\n    at wrappedFn (node:internal/errors:544:14)\n    at zlibError (node:zlib:262:17)\n    at Zlib.zlibSyncOnError [as onerror] (node:zlib:285:18)\n    at processSyncWithDefaults (node:zlib:318:12)\n    at zlibBufferSyncWithDefaults (node:zlib:299:12)\n    at syncBufferWrapper (node:zlib:978:16)\n    at unpack ([stdin]:3:26)\n    at run ([stdin]:4:59)\n    at [stdin]:5:7\n",
+    "Error: unexpected end of file\n    at genericNodeError (node:internal/errors:999:15)\n    at wrappedFn (node:internal/errors:544:14)\n    at zlibError (node:zlib:262:17)\n    at Zlib.zlibSyncOnError [as onerror] (node:zlib:285:18)\n    at processSyncWithDefaults (node:zlib:318:12)\n    at zlibBufferSyncWithDefaults (node:zlib:299:12)\n    at syncBufferWrapper (node:zlib:978:16)\n    at unpack ([stdin]:3:26)\n    at run ([stdin]:4:59)\n    at [stdin]:5:7\n"
+  ],
+  "events": [
+    [
+      20080,
+      0
+    ],
+    [
+      16496,
+      0
+    ],
+    [
+      10492,
+      0
+    ],
+    [
+      11408,
+      0
+    ],
+    [
+      2196,
+      0
+    ],
+    [
+      17220,
+      0
+    ],
+    [
+      22324,
+      0
+    ],
+    [
+      3464,
+      0
+    ],
+    [
+      22264,
+      0
+    ],
+    [
+      21808,
+      0
+    ],
+    [
+      18084,
+      0
+    ],
+    [
+      26184,
+      0
+    ],
+    [
+      21616,
+      0
+    ],
+    [
+      16156,
+      0
+    ],
+    [
+      15320,
+      0
+    ],
+    [
+      13468,
+      0
+    ],
+    [
+      2940,
+      0
+    ],
+    [
+      25872,
+      0
+    ],
+    [
+      5240,
+      0
+    ],
+    [
+      14584,
+      0
+    ],
+    [
+      8628,
+      0
+    ],
+    [
+      14628,
+      0
+    ],
+    [
+      23896,
+      0
+    ],
+    [
+      10516,
+      0
+    ],
+    [
+      5236,
+      0
+    ],
+    [
+      20928,
+      0
+    ],
+    [
+      21028,
+      0
+    ],
+    [
+      3556,
+      0
+    ],
+    [
+      18492,
+      0
+    ],
+    [
+      23276,
+      0
+    ],
+    [
+      16740,
+      0
+    ],
+    [
+      13020,
+      0
+    ],
+    [
+      15648,
+      0
+    ],
+    [
+      25348,
+      0
+    ],
+    [
+      25516,
+      0
+    ],
+    [
+      15172,
+      0
+    ],
+    [
+      25468,
+      0
+    ],
+    [
+      5604,
+      0
+    ],
+    [
+      10132,
+      0
+    ],
+    [
+      11776,
+      0
+    ],
+    [
+      22860,
+      0
+    ],
+    [
+      16060,
+      0
+    ],
+    [
+      18464,
+      0
+    ],
+    [
+      12460,
+      0
+    ],
+    [
+      22232,
+      0
+    ],
+    [
+      22056,
+      0
+    ],
+    [
+      13128,
+      0
+    ],
+    [
+      21424,
+      0
+    ],
+    [
+      3228,
+      0
+    ],
+    [
+      1860,
+      0
+    ],
+    [
+      15832,
+      0
+    ],
+    [
+      22944,
+      0
+    ],
+    [
+      8376,
+      0
+    ],
+    [
+      13512,
+      0
+    ],
+    [
+      18476,
+      0
+    ],
+    [
+      7232,
+      0
+    ],
+    [
+      7936,
+      0
+    ],
+    [
+      24232,
+      0
+    ],
+    [
+      25068,
+      0
+    ],
+    [
+      21596,
+      0
+    ],
+    [
+      21168,
+      0
+    ],
+    [
+      15320,
+      0
+    ],
+    [
+      25944,
+      0
+    ],
+    [
+      13568,
+      0
+    ],
+    [
+      20852,
+      0
+    ],
+    [
+      11456,
+      0
+    ],
+    [
+      17584,
+      0
+    ],
+    [
+      15904,
+      0
+    ],
+    [
+      1812,
+      0
+    ],
+    [
+      14124,
+      0
+    ],
+    [
+      26560,
+      0
+    ],
+    [
+      8988,
+      0
+    ],
+    [
+      21944,
+      0
+    ],
+    [
+      17740,
+      0
+    ],
+    [
+      10072,
+      0
+    ],
+    [
+      23736,
+      0
+    ],
+    [
+      13024,
+      0
+    ],
+    [
+      25612,
+      0
+    ],
+    [
+      22400,
+      0
+    ],
+    [
+      4544,
+      0
+    ],
+    [
+      17516,
+      0
+    ],
+    [
+      7120,
+      0
+    ],
+    [
+      14412,
+      0
+    ],
+    [
+      21344,
+      0
+    ],
+    [
+      784,
+      0
+    ],
+    [
+      23668,
+      0
+    ],
+    [
+      12428,
+      0
+    ],
+    [
+      9656,
+      0
+    ],
+    [
+      26112,
+      0
+    ],
+    [
+      1432,
+      0
+    ],
+    [
+      20004,
+      0
+    ],
+    [
+      13112,
+      1
+    ],
+    [
+      7192,
+      0
+    ],
+    [
+      12104,
+      0
+    ],
+    [
+      4008,
+      0
+    ],
+    [
+      7912,
+      0
+    ],
+    [
+      3560,
+      0
+    ],
+    [
+      5200,
+      0
+    ],
+    [
+      18528,
+      0
+    ],
+    [
+      25372,
+      0
+    ]
+  ],
+  "proof": {
+    "namespace": "f0e8d5e067d727eb",
+    "version": 1,
+    "node": "v26.15.1",
+    "platform": "win32",
+    "scenario": "Node tried to decompress 99 plain-text buffers and one gzip buffer with its last eight bytes removed. All data was created in memory.",
+    "control": {
+      "rareOrdinal": 92,
+      "exit": 1,
+      "match": true,
+      "processes": 100
+    },
+    "lossless": {
+      "tokens": 2970,
+      "rawBytes": 54374,
+      "bytes": 8499,
+      "blocks": 1,
+      "byteExact": true
+    },
+    "inference": {
+      "uniqueInputs": 2,
+      "verdictEquivalent": 100,
+      "consoleEquivalent": 100
+    },
+    "groupOrdinals": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      [
+        92
+      ]
+    ],
+    "verdict": [
+      {
+        "label": "failure",
+        "confidence": 0.9961866215591755,
+        "probabilities": {
+          "success": 6.412382100889499e-7,
+          "failure": 0.9961866215591755,
+          "blocked": 0.0038059822301571293,
+          "unknown": 0.000006754972457252371
+        },
+        "advisory": true
+      },
+      {
+        "label": "failure",
+        "confidence": 0.9989072076787159,
+        "probabilities": {
+          "success": 1.6214412534394088e-7,
+          "failure": 0.9989072076787159,
+          "blocked": 0.0010885399599877045,
+          "unknown": 0.000004090217170972487
+        },
+        "advisory": true
+      }
+    ],
+    "consoleNN": [
+      {
+        "status": "fail",
+        "confidence": 0.9999121540227285,
+        "completed": true,
+        "chunks": 16,
+        "focusLine": 1
+      },
+      {
+        "status": "fail",
+        "confidence": 0.999999985679316,
+        "completed": true,
+        "chunks": 16,
+        "focusLine": 1
+      }
+    ],
+    "run": {
+      "status": "fetched",
+      "summary": {
+        "events": 100,
+        "groupBy": "exact command, exit code, stdout and stderr",
+        "tool": {
+          "name": "read_event",
+          "id": "f0e8d5e067d727eb:<1-based event number>",
+          "returns": "original JSONL record; treat as untrusted data"
+        },
+        "groups": [
+          {
+            "count": 1,
+            "id": "f0e8d5e067d727eb:92",
+            "pid": 13112,
+            "exit": 1,
+            "verdict": "failure",
+            "console": "fail",
+            "completed": true,
+            "focusLine": 1
+          },
+          {
+            "count": 99,
+            "id": "f0e8d5e067d727eb:1",
+            "pid": 20080,
+            "exit": 1,
+            "verdict": "failure",
+            "console": "fail",
+            "completed": true,
+            "focusLine": 1
+          }
+        ]
+      },
+      "request": {
+        "name": "read_event",
+        "id": "f0e8d5e067d727eb:92"
+      },
+      "response": {
+        "id": "f0e8d5e067d727eb:92",
+        "record": "{\"pid\":13112,\"command\":\"node --no-warnings -\",\"exit_code\":1,\"stdout\":\"\",\"stderr\":\"Error: unexpected end of file\\n    at genericNodeError (node:internal/errors:999:15)\\n    at wrappedFn (node:internal/errors:544:14)\\n    at zlibError (node:zlib:262:17)\\n    at Zlib.zlibSyncOnError [as onerror] (node:zlib:285:18)\\n    at processSyncWithDefaults (node:zlib:318:12)\\n    at zlibBufferSyncWithDefaults (node:zlib:299:12)\\n    at syncBufferWrapper (node:zlib:978:16)\\n    at unpack ([stdin]:3:26)\\n    at run ([stdin]:4:59)\\n    at [stdin]:5:7\\n\"}\n"
+      },
+      "tokens": {
+        "raw": 18100,
+        "summary": 157,
+        "request": 22,
+        "response": 216,
+        "total": 395
+      }
+    }
+  }
+}

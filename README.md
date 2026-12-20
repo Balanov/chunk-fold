@@ -8,9 +8,17 @@ Chunk Fold keeps repeated logs out of an AI agent’s context without throwing a
 
 By [Anton Balanov](https://github.com/Balanov/) · Apache-2.0 · No API key, install scripts or telemetry.
 
+## Try six recorded failures
+
+[SQLite imports](https://balanov.github.io/chunk-fold/?case=sqlite) · [JSON parsing](https://balanov.github.io/chunk-fold/?case=json) · [API tests](https://balanov.github.io/chunk-fold/?case=http) · [Archive checks](https://balanov.github.io/chunk-fold/?case=gzip) · [Build settings](https://balanov.github.io/chunk-fold/?case=config) · [URL validation](https://balanov.github.io/chunk-fold/?case=urls)
+
+Open the demo and choose **New case**. Each switch loads a different 100-job recording with a different exception and event number. **Reset** keeps the current case. **Copy case link** shares the public recording, never your own logs. Download the case JSONL and proof to check the selected event, both classifiers and the exact token count.
+
+These are six controlled runs, not production incidents. Each ran 100 isolated Node processes with deliberate failures. The API tests use fixed HTTP status codes, not live requests. Verdict and console-nn ran during capture; the browser compares the recorded outputs locally. For example, the build validator is a case where the two classifiers do **not** give the same status for every record.
+
 ## Same label. Different errors.
 
-All 100 SQLite imports exited with code 1. Two classifiers agreed on the outcome. The useful question was **which error happened only once?**
+In the [original SQLite recording](https://balanov.github.io/chunk-fold/?case=sqlite), all 100 imports exited with code 1. Two classifiers agreed on the outcome. The useful question was **which error happened only once?**
 
 | What we checked | Result in the recorded run |
 | --- | --- |
@@ -20,7 +28,7 @@ All 100 SQLite imports exited with code 1. Two classifiers agreed on the outcome
 
 **Classify, compare, retrieve.** The labels tell you that the imports failed. Exact grouping finds the one unmatched record locally. An agent sees counts and IDs, then calls `read_event` once to get the original error and its stack. No classifier has to guess the cause.
 
-In this example, **event 30** violated `NOT NULL`. The other 99 violated `UNIQUE`. Their process IDs are metadata: changing only a PID does not split a group.
+SQLite rejected **import #30** because the required email field was NULL. The other 99 imports failed because the email address already existed. Their process IDs are metadata: changing only a PID does not split a group.
 
 ## Try your own logs
 
@@ -85,7 +93,7 @@ In the [three-entry example](examples/crash.log), each `@{1}` points to the same
 
 Run `node chunks.mjs demo` to see the dictionary. The complete packet is **611 bytes** versus **1,181 bytes** for the source. Unpacking restores every original byte, including different exit codes and error details.
 
-## What the numbers mean
+## What the numbers mean in the SQLite recording
 
 | Payload in this recorded example | o200k_base tokens |
 |---|---:|
@@ -109,7 +117,7 @@ npm run build
 node capture.mjs --out fresh-run --at 93
 ```
 
-The final command deliberately runs 100 failing local Node processes with separate in-memory SQLite databases. Use a new output directory. PIDs and token counts vary.
+The final command deliberately runs 100 failing local Node processes with separate in-memory SQLite databases. Use a new output directory. PIDs and token counts vary. For another workload, run `node capture.mjs --case json --out fresh-json --at 74` from this source checkout. Case keys: `sqlite`, `json`, `http`, `gzip`, `config`, `urls`. Add the two model flags below to capture live console-nn scores as well. The published npm 0.2.0 CLI demo remains the original SQLite benchmark.
 
 Verdict is bundled. The CLI demo replays recorded console-nn results. For live dual analysis, use a trusted [console-nn checkout](https://github.com/zerettezer/console-nn/tree/8b6f0bbb4d0f4504915f0bf7071b4dd25c577058) with CPU int8 weights and a separate Python environment (tested with Python 3.12, NumPy 2.2.6, ai-edge-litert 2.5.0).
 

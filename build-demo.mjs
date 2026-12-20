@@ -1,7 +1,9 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { Script } from 'node:vm'
 import assert from 'node:assert/strict'
-import { checkPositions } from './controls.mjs'
+import { casebook } from './casebook.mjs'
+import { openCase } from './web/rounds.mjs'
+import { firstLineCost, checkPositions } from './controls.mjs'
 import { buildIndex, measureOne } from './agent.mjs'
 import { pack } from './fold.mjs'
 const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8')
@@ -33,6 +35,10 @@ const css = read('./web/style.css')
   .replace('FACE_MONO', read('./web/jetbrains-mono.woff2.b64').trim())
 const code =
   read('./decision.mjs').replace(/^export /gm, '') +
+  '\n' +
+  read('./web/rounds.mjs')
+    .replace(/^import .*$/m, '')
+    .replace(/^export /gm, '') +
   '\n' +
   read('./web/replay.js') +
   '\n' +
@@ -69,7 +75,33 @@ const foldExample = {
   entries,
   bytes: [Buffer.byteLength(crash), shared.data.length],
 }
+// Verify every replay against the original exchange before publishing it. Keep the CLI benchmark intact.
+const cases = casebook.map(({ code, at, markers, ...display }) => {
+  const recording =
+    display.key === 'sqlite' ? { raw, proof } : JSON.parse(read('./incident/' + display.key + '.json'))
+  const row = { ...display, ...recording }
+  const round = openCase(row)
+  const buf = Buffer.from(round.raw)
+  const ix = buildIndex(buf, () => recording.proof.consoleNN)
+  assert.equal(ix.namespace, recording.proof.namespace)
+  assert.deepEqual(ix.verdict, recording.proof.verdict)
+  assert.deepEqual(measureOne(ix), recording.proof.run)
+  assert.deepEqual(
+    ix.summary.groups.map((g) => g.count),
+    [1, 99],
+  )
+  assert.equal(round.outlier + 1, at)
+  assert.ok(round.items[round.outlier].row.stderr.includes(markers[1]))
+  assert.equal(round.items.filter((e) => e.row.stderr.includes(markers[0])).length, 99)
+  assert.equal(pack(buf).after, recording.proof.lossless.tokens)
+  assert.ok(
+    recording.proof.inference.consoleEquivalent === 100 &&
+      recording.proof.inference.verdictEquivalent === 100,
+  )
+  return { ...row, firstLines: firstLineCost(ix) }
+})
 const data = JSON.stringify({
+  cases,
   foldExample,
   raw,
   proof,

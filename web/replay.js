@@ -6,25 +6,47 @@ const render = (tag, text) => {
   return el
 }
 const fmt = (value) => value.toLocaleString('en-US')
-const { raw, proof, checks, licenses, foldExample } = JSON.parse($('run').textContent)
-const items = raw.match(/[^\n]+\n?/g).map((record) => ({ record, row: JSON.parse(record) }))
-const groups = groupEvents(items, proof.namespace)
-const index = { events: items, namespace: proof.namespace }
-const replaySummary = {
-  ...proof.run.summary,
-  groups: groups.map((group) => ({ count: group.members.length, id: group.first.id })),
-}
-const request = requestFor(replaySummary)
-if (!request || request.id !== proof.run.request.id) throw Error('Capture mismatch')
+const { cases, checks, licenses, foldExample } = JSON.parse($('run').textContent)
 const grid = $('grid'),
   panel = document.querySelector('.panel')
-const ids = new Map(items.map((it, i) => [it.id, i]))
-const outlier = ids.get(request.id)
-const countById = new Map(groups.flatMap((group) => group.members.map((i) => [i, group.members.length])))
+let at, active, raw, proof, items, groups, index, request, outlier, countById, t
 let current = null,
-  selection = null,
-  order = items.map((_, i) => i)
-const initLead = $('lead').textContent
+  selection = null
+const caseURL = () => 'https://balanov.github.io/chunk-fold/?case=' + active.key
+function setCase(n, updateURL = true) {
+  const c = cases[n]
+  const round = openCase(c)
+  at = n
+  active = c
+  ;({ raw, proof, items, groups, index, request, outlier, countById, t } = round)
+  if ($('modal').open) $('modal').close()
+  $('case-menu').value = c.key
+  for (const anchor of document.querySelectorAll('.case-links a')) {
+    if (new URL(anchor.href).searchParams.get('case') === c.key) anchor.setAttribute('aria-current', 'true')
+    else anchor.removeAttribute('aria-current')
+  }
+  $('case-no').textContent = 'Case ' + (n + 1) + ' / ' + cases.length
+  $('case-cost').textContent = c.name + ' · o200k_base'
+  $('case-story').textContent =
+    c.story +
+    ' Each of the 100 Node processes exited with code 1. These are recorded results; no model is running in your browser.'
+  $('class-text').textContent =
+    c.key === 'config'
+      ? 'Verdict marked 99 builds as blocked and one as a failure. console-nn marked all 100 as failed. The labels give you a status, not a diagnosis.'
+      : 'Verdict checks the command, exit code and output. console-nn reads the console text. Both flagged all 100 jobs as failures. A status alone does not tell you which error was unusual.'
+  $('case-link').textContent = 'Copy case link'
+  $('manual-link').hidden = true
+  $('manual-link').value = ''
+  if (updateURL && location.protocol !== 'file:') {
+    const target = new URL(location.href)
+    target.searchParams.set('case', c.key)
+    target.hash = ''
+    history.replaceState(null, '', target)
+  }
+  renderCost()
+  draw()
+  choose(null)
+}
 function showPosition(i) {
   $('hover').textContent =
     i == null ? '100 records' : 'Event #' + (i + 1) + ' · exit ' + items[i].row.exit_code
@@ -36,11 +58,11 @@ function focusCard(el) {
 }
 function draw() {
   grid.replaceChildren()
-  order.forEach((i, idx) => {
+  items.forEach((_, i) => {
     const b = render('button', String(i + 1).padStart(3, '0'))
     b.className = 'cell'
     b.dataset.row = i
-    b.tabIndex = idx === 0 ? 0 : -1
+    b.tabIndex = i === 0 ? 0 : -1
     b.setAttribute('aria-label', 'Event ' + (i + 1) + ', exit code ' + items[i].row.exit_code)
     b.setAttribute('aria-pressed', 'false')
     b.addEventListener('mouseenter', () => showPosition(i))
@@ -72,22 +94,15 @@ function choose(i) {
   for (const b of grid.children) b.setAttribute('aria-pressed', String(b === row))
   if (row) focusCard(row)
   panel.classList.toggle('found', rare)
+  const narrative = rare ? active.rare : active.common
   $('title').replaceChildren(
-    document.createTextNode(!picked ? '100 failures.' : rare ? 'One missing' : 'Another'),
+    document.createTextNode(picked ? narrative[0] : '100 failures.'),
     document.createElement('br'),
-    render('em', !picked ? 'One outlier.' : rare ? 'email.' : 'duplicate.'),
+    render('em', picked ? narrative[1] : 'One outlier.'),
   )
-  $('lead').textContent = !picked
-    ? initLead
-    : rare
-      ? 'Event #' +
-        (i + 1) +
-        ' had no email address. The other 99 tried to insert one that already existed. Both failures had the same exit code.'
-      : 'Event #' +
-        (i + 1) +
-        ' tried to insert an email already in the database. Its output matches ' +
-        (countById.get(i) - 1) +
-        ' other records.'
+  $('lead').textContent = picked
+    ? narrative[2].replace('#N', '#' + (i + 1))
+    : active.lead + ' Chunk Fold compares the output locally.'
   $('clue').hidden = !picked
   $('clue').textContent = picked ? actual.stderr.split('\n')[0] : ''
   $('find').querySelector('span').textContent = rare ? 'Inspect original' : 'Find the outlier'
@@ -116,14 +131,22 @@ $('extra').onclick = () => {
   if (current === outlier) choose(null)
   else inspect(current)
 }
-$('shuffle-btn').onclick = () => {
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[order[i], order[j]] = [order[j], order[i]]
+$('next-case').onclick = () => setCase(nextCase(at, cases.length))
+$('case-menu').onchange = (e) => setCase(resolveCase(cases, e.target.value))
+$('case-link').onclick = async () => {
+  const link = caseURL()
+  try {
+    await navigator.clipboard.writeText(link)
+    if (link === caseURL()) $('case-link').textContent = 'Link copied'
+  } catch {
+    if (link === caseURL()) {
+      const el = $('manual-link')
+      el.value = link
+      el.hidden = false
+      el.focus()
+      el.select()
+    }
   }
-  draw()
-  choose(null)
-  $('note').textContent = 'Tiles shuffled. Each number still points to the same original log.'
 }
 function show(title, nodes) {
   $('dialog-title').textContent = title
@@ -141,8 +164,8 @@ function inspect(i) {
     c = proof.consoleNN[group]
   const save = render('button', 'Save original JSONL ↘')
   save.className = 'text'
-  save.onclick = () => download('event-' + (i + 1) + '.jsonl', resp.record)
-  show('Event #' + (i + 1) + (i === outlier ? ' · Missing email' : ' · Duplicate email'), [
+  save.onclick = () => download(active.key + '-event-' + (i + 1) + '.jsonl', resp.record)
+  show('Event #' + (i + 1) + ' · ' + active.name, [
     render(
       'p',
       'Exit ' +
@@ -176,27 +199,34 @@ function inspect(i) {
     save,
   ])
 }
-const t = proof.run.tokens
-$('raw').textContent = fmt(t.raw)
-$('total').textContent = fmt(t.total)
-for (const [title, n] of [
-  ['Full JSONL batch', t.raw],
-  ['Reversible packet', proof.lossless.tokens],
-  ['First lines only', checks.firstLinesOnlyTokens],
-  ['Index + one read', t.total],
-]) {
-  const row = render('div', '')
-  row.className = 'bar'
-  const rail = render('div', '')
-  rail.className = 'rail'
-  const bar = render('i', '')
-  bar.style.width = (100 * n) / t.raw + '%'
-  rail.append(bar)
-  row.append(render('span', title), rail, render('strong', fmt(n)))
-  $('bars').append(row)
+function renderCost() {
+  $('bars').replaceChildren()
+  $('raw').textContent = fmt(t.raw)
+  $('total').textContent = fmt(t.total)
+  for (const [title, n] of [
+    ['Full JSONL batch', t.raw],
+    ['Reversible packet', proof.lossless.tokens],
+    ['First lines only', active.firstLines],
+    ['Index + one read', t.total],
+  ]) {
+    const row = render('div', '')
+    row.className = 'bar'
+    const rail = render('div', '')
+    rail.className = 'rail'
+    const bar = render('i', '')
+    bar.style.width = (100 * n) / t.raw + '%'
+    rail.append(bar)
+    row.append(render('span', title), rail, render('strong', fmt(n)))
+    $('bars').append(row)
+  }
+  $('calculation').textContent =
+    t.summary + ' index + ' + t.request + ' request + ' + t.response + ' response = ' + t.total + ' tokens'
+  panel.classList.toggle('mixed-labels', new Set(proof.verdict.map((v) => v.label)).size > 1)
+  $('verdict').textContent = labels(proof.verdict, 'label')
+  $('console').textContent = labels(proof.consoleNN, 'status')
+  const sizes = groups.map((g) => g.members.length).sort((a, b) => b - a)
+  $('split-counts').textContent = sizes[0] + ' matching · ' + sizes[1] + ' different'
 }
-$('calculation').textContent =
-  t.summary + ' index + ' + t.request + ' request + ' + t.response + ' response = ' + t.total + ' tokens'
 $('wire').onclick = () => {
   const nodes = [
     render(
@@ -216,9 +246,12 @@ $('wire').onclick = () => {
   nodes.push(
     render(
       'p',
-      'Each message is counted as compact JSON plus a newline. Moving the outlier through this same batch gave ' +
-        checks.exchangeTokenRange.join('–') +
-        ' tokens.',
+      'Each message is counted as compact JSON plus a newline.' +
+        (active.key === 'sqlite'
+          ? ' Moving the outlier through all 100 positions of this SQLite batch gave ' +
+            checks.exchangeTokenRange.join('–') +
+            ' tokens.'
+          : ''),
     ),
   )
   show('One read, step by step', nodes)
@@ -230,10 +263,6 @@ function labels(set, key) {
   )
   return [...counts].map(([label, n]) => label + ' × ' + n).join(', ')
 }
-$('verdict').textContent = labels(proof.verdict, 'label')
-$('console').textContent = labels(proof.consoleNN, 'status')
-const sizes = groups.map((g) => g.members.length).sort((a, b) => b - a)
-$('split-counts').textContent = sizes[0] + ' matching · ' + sizes[1] + ' different'
 $('sample-stack').textContent = foldExample.stack
 $('stack-tag').textContent = foldExample.tag
 $('stack-bytes').textContent = foldExample.bytes.map(fmt).join(' → ') + ' bytes'
@@ -256,8 +285,8 @@ function download(filename, s) {
   a.remove()
   setTimeout(() => URL.revokeObjectURL(a.href), 5000)
 }
-$('save').onclick = () => download('workers.jsonl', raw)
-$('evidence').onclick = () => download('proof.json', JSON.stringify(proof, null, 2) + '\n')
+$('save').onclick = () => download(active.key + '-workers.jsonl', raw)
+$('evidence').onclick = () => download(active.key + '-proof.json', JSON.stringify(proof, null, 2) + '\n')
 $('legal').onclick = () =>
   show('Credits & licenses', [
     render(
@@ -266,5 +295,9 @@ $('legal').onclick = () =>
     ),
     ...Object.entries(licenses).flatMap(([k, v]) => [render('h3', k), render('pre', v)]),
   ])
-draw()
-choose(null)
+for (const c of cases) {
+  const opt = render('option', c.name)
+  opt.value = c.key
+  $('case-menu').append(opt)
+}
+setCase(resolveCase(cases, new URL(location.href).searchParams.get('case')), false)
