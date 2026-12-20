@@ -1,0 +1,20 @@
+Chunk Fold
+Copyright 2026 Anton Balanov (https://github.com/Balanov/)
+
+Chunk Fold is distributed under the Apache License, Version 2.0 (LICENSE).
+The following components retain their own licenses and copyrights:
+
+Verdict classifier and quantized weights, Anton Balanov
+https://github.com/Balanov/verdict/tree/8a4dff142bf293b0ee17acf2c9cc2e138e33da99
+The original weights are stored as Base64 and decoded byte-for-byte at load time.
+Apache-2.0, see vendor/verdict/LICENSE.
+
+gpt-tokenizer 4.1.2 (o200k_base), Bazyli Brzoska
+Bundled for local use; MIT, see vendor/tokenizer-LICENSE.
+
+Outfit and JetBrains Mono fonts: SIL Open Font License 1.1.
+See web/outfit.OFL and web/jetbrains-mono.OFL, also in the HTML credits.
+
+The optional console-nn integration uses an operator-supplied copy.
+The sample contains captured predictions, not console-nn code or weights.
+https://github.com/zerettezer/console-nn/tree/8b6f0bbb4d0f4504915f0bf7071b4dd25c577058

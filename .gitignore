@@ -1,0 +1,11 @@
+node_modules/
+*.tgz
+*.log
+*.jsonl
+*.fold
+!examples/*.log
+!examples/*.jsonl
+!examples/*.fold
+!incident/workers.jsonl
+!incident/workers.fold
+__pycache__/
