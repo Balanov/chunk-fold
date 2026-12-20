@@ -38,7 +38,39 @@ const code =
   '\n' +
   read('./web/local.js')
 new Script(code)
+// Derive this illustration from the checked three-entry fixture, not from the SQLite replay.
+const crash = read('./examples/crash.log')
+const shared = pack(Buffer.from(crash))
+const encoded = shared.data.toString('utf8')
+assert.equal(encoded, read('./examples/crash.fold'))
+assert.equal(shared.blocks, 1)
+assert.equal(shared.references, 3)
+const [dictionary, body] = encoded.split('\n---\n')
+const [, descriptor, ...lines] = dictionary.split('\n')
+const tag = descriptor.split(' ')[0]
+const entries = body
+  .trimEnd()
+  .split('\n')
+  .reduce((rows, line, i, all) => {
+    if (i % 3 === 0) {
+      assert.equal(all[i + 1], tag)
+      assert.ok(all[i + 2].startsWith('cause: '))
+      rows.push({
+        header: line,
+        exit: Number(line.split('ended with code "')[1].split('"')[0]),
+        cause: all[i + 2].slice(7),
+      })
+    }
+    return rows
+  }, [])
+const foldExample = {
+  tag,
+  stack: lines.join('\n'),
+  entries,
+  bytes: [Buffer.byteLength(crash), shared.data.length],
+}
 const data = JSON.stringify({
+  foldExample,
   raw,
   proof,
   checks,

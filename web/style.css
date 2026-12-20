@@ -499,17 +499,191 @@ h2 {
   margin: 20px 0 22px;
   font-size: 17px;
 }
+.classifiers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 12px;
+  border-block: 1px solid #3a4a70;
+  padding: 12px 0;
+}
 .model {
-  padding: 13px 0;
-  border-top: 1px solid var(--line);
+  font-size: 15px;
   font-weight: 520;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding-right: 17px;
+}
+.model + .model {
+  padding: 0 0 0 17px;
+  border-left: 1px solid #3a4a70;
 }
 .model a {
-  color: var(--blue);
+  color: #d4e1ff;
+  white-space: nowrap;
+}
+.model a:hover {
+  color: white;
 }
 .model span {
   font-size: 14px;
+  letter-spacing: -0.02em;
+  color: white;
+  white-space: nowrap;
 }
+.group-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 11px;
+  font-weight: 560;
+  font-size: 15px;
+}
+.group-count strong {
+  font: 520 13px var(--mono);
+  color: #a9dfed;
+}
+.panel.found .group-count strong {
+  color: white;
+}
+.how {
+  padding: 55px 0 65px;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4%;
+  padding: 0;
+  margin: 34px 0 0;
+  list-style: none;
+  counter-reset: step;
+}
+.steps li {
+  counter-increment: step;
+  border-top: 1px solid #cdd8ed;
+  padding-top: 16px;
+}
+.steps h3 {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  font-weight: 570;
+  line-height: 1.25;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+.steps h3:before {
+  content: '0' counter(step);
+  font: 550 14px var(--mono);
+  color: var(--blue);
+  letter-spacing: 0;
+}
+.steps p,
+.fold-demo p {
+  font-size: 17px;
+  line-height: 1.55;
+}
+.steps code,
+.fold-demo code,
+.faq code {
+  font-size: 0.87em;
+  color: #1d42bb;
+  overflow-wrap: anywhere;
+}
+.fold-demo {
+  align-items: start;
+  padding: 70px 0;
+  border-bottom: 1px solid var(--line);
+}
+.fold-demo p {
+  margin-top: 18px;
+}
+.fold-command code {
+  background: var(--band);
+  padding: 7px 11px;
+  border-radius: 6px;
+  display: inline-block;
+}
+.fold-sheet {
+  align-self: center;
+  overflow: hidden;
+  border: 1px solid #cbd7eb;
+  border-radius: 17px;
+  min-width: 0;
+  background: white;
+}
+.fold-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 17px 21px;
+  background: #142146;
+  color: white;
+}
+.fold-head b {
+  font-weight: 550;
+}
+.fold-head span {
+  color: #b4e3f7;
+  font: 500 14px var(--mono);
+}
+.fold-sheet table {
+  width: calc(100% - 40px);
+  margin: 6px 20px 0;
+  text-align: left;
+  border-spacing: 0;
+  font: 13px var(--mono);
+}
+.fold-sheet th,
+.fold-sheet td {
+  padding: 13px 5px;
+  border-bottom: 1px solid var(--line);
+}
+.fold-sheet th {
+  font:
+    520 14px Outfit,
+    sans-serif;
+  color: var(--muted);
+}
+.fold-sheet td:nth-child(3) {
+  color: var(--blue);
+  font-weight: 650;
+}
+.fold-sheet tbody tr:nth-child(2) td:nth-child(2),
+.fold-sheet tbody tr:last-child td:last-child {
+  color: #9a4419;
+  font-weight: 620;
+}
+.fold-sheet details {
+  margin: 0 20px;
+}
+.fold-sheet summary {
+  justify-content: flex-start;
+  color: var(--blue);
+  font-size: 16px;
+  gap: 10px;
+}
+.fold-sheet summary:after {
+  margin-left: auto;
+}
+.fold-sheet pre {
+  font-size: 12px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+.fold-sheet p {
+  max-width: none;
+  margin: 0;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  background: #f6f9ff;
+  font-size: 14px;
+}
+
 .faq details {
   border-bottom: 1px solid var(--line);
 }
@@ -965,7 +1139,7 @@ pre {
 }
 #file {
   font: inherit;
-  width: min(275px,100%);
+  width: min(275px, 100%);
   color: var(--muted);
   cursor: pointer;
 }
@@ -979,8 +1153,12 @@ pre {
   margin-right: 10px;
   font: inherit;
 }
-#file::file-selector-button:hover { background:var(--band) }
-.toolkit [hidden] {display:none}
+#file::file-selector-button:hover {
+  background: var(--band);
+}
+.toolkit [hidden] {
+  display: none;
+}
 #file-note {
   overflow-wrap: anywhere;
 }
@@ -1153,5 +1331,132 @@ pre {
   }
   .toolkit {
     gap: 8px;
+  }
+}
+
+@media (min-width: 781px) {
+  .hero {
+    padding: clamp(28px, 2.6vw, 48px) 0;
+  }
+}
+@media (max-width: 1120px) {
+  .model {
+    flex-direction: column;
+    align-items: start;
+    gap: 4px;
+  }
+  .fold-sheet table {
+    font-size: 12px;
+  }
+  .steps h3 {
+    font-size: 20px;
+  }
+  .steps p,
+  .fold-demo p {
+    font-size: 16px;
+  }
+  .fold-sheet p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 980px) {
+  .steps h3 {
+    font-size: 18px;
+    gap: 7px;
+  }
+  .steps {
+    gap: 3%;
+  }
+  .group-count strong {
+    font-size: 12px;
+  }
+  .fold-sheet table {
+    font-size: 11px;
+    width: calc(100% - 24px);
+    margin-inline: 12px;
+  }
+  .fold-sheet th,
+  .fold-sheet td {
+    padding: 11px 4px;
+  }
+  .fold-head {
+    padding-inline: 15px;
+  }
+  .fold-sheet details {
+    margin-inline: 15px;
+  }
+}
+@media (max-width: 780px) {
+  .how,
+  .fold-demo {
+    padding: 42px 0;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+    margin-top: 20px;
+    gap: 18px;
+  }
+  .steps h3 {
+    font-size: 20px;
+    gap: 10px;
+    margin-bottom: 7px;
+  }
+  .steps li {
+    padding-top: 13px;
+  }
+  .group-count {
+    font-size: 14px;
+  }
+  .fold-sheet {
+    width: 100%;
+  }
+  .fold-demo {
+    gap: 24px;
+  }
+  .model {
+    font-size: 14px;
+  }
+  .model span {
+    font-size: 13px;
+  }
+  .classifiers {
+    margin-top: 8px;
+    padding: 10px 0;
+  }
+  .model + .model {
+    padding-left: 13px;
+  }
+  .fold-sheet table {
+    font-size: 12px;
+  }
+}
+@media (max-width: 430px) {
+  .model span {
+    font-size: 12px;
+  }
+  .group-count strong {
+    font-size: 11px;
+  }
+  .model {
+    padding-right: 5px;
+  }
+  .fold-head span {
+    font-size: 12px;
+  }
+  .fold-sheet th {
+    font-size: 12px;
+  }
+  .fold-sheet table {
+    font-size: 11px;
+  }
+  .fold-sheet p {
+    font-size: 13px;
+    padding: 12px 15px;
+  }
+  .fold-sheet pre {
+    font-size: 11px;
+  }
+  .group-count {
+    gap: 4px;
   }
 }

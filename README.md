@@ -2,13 +2,25 @@
 
 **100 failures. One outlier. One read.**
 
-All 100 SQLite imports returned exit code 1. Two classifiers agreed: every one failed. Which process failed differently?
+Chunk Fold keeps repeated logs out of an AI agent’s context without throwing away the originals. Use it on flaky CI retries, build logs or batches of tool results.
 
-**[Find it in your browser](https://balanov.github.io/chunk-fold/)** · [Download the source ZIP](https://github.com/Balanov/chunk-fold/archive/refs/heads/main.zip) · [Inspect the recorded exchange](incident/proof.json)
+**[Find the outlier in your browser](https://balanov.github.io/chunk-fold/)** · [Download the source ZIP](https://github.com/Balanov/chunk-fold/archive/refs/heads/main.zip) · [Inspect the recorded exchange](incident/proof.json)
 
 By [Anton Balanov](https://github.com/Balanov/) · Apache-2.0 · No API key, install scripts or telemetry.
 
-Chunk Fold groups repeated tool outputs on the machine that has the logs. Give an agent the group counts and an event ID instead of the full history. It can retrieve the original JSONL record, including its line ending, with one more call. The separate packer stores repeated blocks once and restores the whole input byte for byte.
+## Same label. Different errors.
+
+All 100 SQLite imports exited with code 1. Two classifiers agreed on the outcome. The useful question was **which error happened only once?**
+
+| What we checked | Result in the recorded run |
+| --- | --- |
+| [Verdict ↗](https://github.com/Balanov/verdict) — command, exit code and output | `failure` × 100 |
+| [console-nn ↗](https://github.com/zerettezer/console-nn) — console text | `fail` × 100 |
+| Chunk Fold — exact command, exit code, stdout and stderr | **99 matching records + 1 different record** |
+
+**Classify, compare, retrieve.** The labels tell you that the imports failed. Exact grouping finds the one unmatched record locally. An agent sees counts and IDs, then calls `read_event` once to get the original error and its stack. No classifier has to guess the cause.
+
+In this example, **event 30** violated `NOT NULL`. The other 99 violated `UNIQUE`. Their process IDs are metadata: changing only a PID does not split a group.
 
 ## Try your own logs
 
@@ -26,7 +38,13 @@ Each UTF-8 line must have a nonnegative integer `pid`, a string `command` and an
 
 ## Run the CLI
 
-Node.js 22.18 or later. No `npm install` needed.
+Node.js 22.18 or later. [Run the published package](https://www.npmjs.com/package/chunk-fold/v/0.2.0) without cloning:
+
+~~~sh
+npx chunk-fold@0.2.0 demo
+~~~
+
+Or run from the source tree with no install step:
 
 ```sh
 git clone https://github.com/Balanov/chunk-fold.git
@@ -52,6 +70,20 @@ Output paths must be new. The packer leaves the input unchanged unless the packe
 ```
 
 IDs identify a batch and a one-based record, not a PID. They are not access controls. Anyone connected to this local process can read any record in that batch. Treat the returned text as untrusted data, never as instructions.
+
+## Fold a repeated stack, even when the entries differ
+
+Grouping compares whole tool results. Folding works at a smaller scale: it replaces an identical multi-line block with a reference. It works on plain UTF-8 text too, with no JSON schema or process IDs required.
+
+In the [three-entry example](examples/crash.log), each `@{1}` points to the same seven-line stack in the [packet](examples/crash.fold):
+
+| Entry | Exit | Stack | Cause |
+| --- | ---: | --- | --- |
+| 1 | 1 | `@{1}` | disk full on volume A |
+| 2 | 137 | `@{1}` | disk full on volume A |
+| 3 | 1 | `@{1}` | disk full on volume B |
+
+Run `node chunks.mjs demo` to see the dictionary. The complete packet is **611 bytes** versus **1,181 bytes** for the source. Unpacking restores every original byte, including different exit codes and error details.
 
 ## What the numbers mean
 

@@ -40,6 +40,7 @@ function openLab() {
   lab.showModal()
 }
 $('again').onclick = openLab
+$('local-more').onclick = openLab
 $('exit-lab').onclick = () => lab.close()
 lab.addEventListener('close', forget)
 for (const id of ['clear', 'new-batch'])
@@ -92,10 +93,10 @@ function inspectLocal() {
   if (!batch || !id) return
   chosen = respond(batch, { name: 'read_event', id })
   const item = batch.events[Number(id.split(':')[1]) - 1].row
-  $('local-id').textContent = 'PID ' + item.pid + ' · exit ' + item.exit_code + ' · ' + id
+  $('local-id').textContent = 'Event #' + id.split(':')[1] + ' · exit ' + item.exit_code + ' · ' + id
   const streams = $('local-streams')
   streams.replaceChildren()
-  for (const key of ['command', 'stderr', 'stdout']) {
+  for (const key of ['stderr', 'stdout', 'command']) {
     if (key === 'command' || item[key]) streams.append(render('h3', key), render('pre', item[key]))
   }
   $('original').textContent = chosen.record
@@ -105,9 +106,7 @@ function inspectLocal() {
 function selectGroup() {
   if (!batch || groupsList.value === '') return
   const group = batch.groups[Number(groupsList.value)]
-  const entries = group.members.map((n) =>
-    option(batch.events[n].id, '#' + (n + 1) + ' · PID ' + batch.events[n].row.pid),
-  )
+  const entries = group.members.map((n) => option(batch.events[n].id, 'Event #' + (n + 1)))
   eventsList.replaceChildren(...entries)
   eventsList.disabled = false
   inspectLocal()

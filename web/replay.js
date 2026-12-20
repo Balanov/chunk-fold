@@ -6,7 +6,7 @@ const render = (tag, text) => {
   return el
 }
 const fmt = (value) => value.toLocaleString('en-US')
-const { raw, proof, checks, licenses } = JSON.parse($('run').textContent)
+const { raw, proof, checks, licenses, foldExample } = JSON.parse($('run').textContent)
 const items = raw.match(/[^\n]+\n?/g).map((record) => ({ record, row: JSON.parse(record) }))
 const groups = groupEvents(items, proof.namespace)
 const index = { events: items, namespace: proof.namespace }
@@ -27,7 +27,7 @@ let current = null,
 const initLead = $('lead').textContent
 function showPosition(i) {
   $('hover').textContent =
-    i == null ? '100 records' : 'Log ' + String(i + 1).padStart(3, '0') + ' · PID ' + items[i].row.pid
+    i == null ? '100 records' : 'Event #' + (i + 1) + ' · exit ' + items[i].row.exit_code
 }
 function focusCard(el) {
   const last = grid.querySelector('[tabindex="0"]')
@@ -41,7 +41,7 @@ function draw() {
     b.className = 'cell'
     b.dataset.row = i
     b.tabIndex = idx === 0 ? 0 : -1
-    b.setAttribute('aria-label', 'Log ' + (i + 1) + ' · PID ' + items[i].row.pid)
+    b.setAttribute('aria-label', 'Event ' + (i + 1) + ', exit code ' + items[i].row.exit_code)
     b.setAttribute('aria-pressed', 'false')
     b.addEventListener('mouseenter', () => showPosition(i))
     b.addEventListener('mouseleave', () => showPosition(current))
@@ -80,25 +80,25 @@ function choose(i) {
   $('lead').textContent = !picked
     ? initLead
     : rare
-      ? 'PID ' +
-        actual.pid +
-        ' was the only process to submit a null email. The other 99 tried to insert an address that already existed.'
-      : 'PID ' +
-        actual.pid +
-        ' matches ' +
+      ? 'Event #' +
+        (i + 1) +
+        ' had no email address. The other 99 tried to insert one that already existed. Both failures had the same exit code.'
+      : 'Event #' +
+        (i + 1) +
+        ' tried to insert an email already in the database. Its output matches ' +
         (countById.get(i) - 1) +
-        ' other records. The address was already in the database.'
+        ' other records.'
   $('clue').hidden = !picked
   $('clue').textContent = picked ? actual.stderr.split('\n')[0] : ''
   $('find').querySelector('span').textContent = rare ? 'Inspect original' : 'Find the outlier'
   $('again').hidden = !picked
   $('extra').textContent = !picked ? 'Try your own logs' : rare ? 'Reset' : 'Inspect original'
   $('note').textContent = !picked
-    ? 'Recorded run · Click any numbered log to inspect it.'
+    ? 'Select a tile to inspect a log, or let Chunk Fold find the exception.'
     : rare
-      ? 'Log ' + (i + 1) + ' of 100 · Full record retrieved with one read_event.'
+      ? 'One read_event call returned the full original, including the stack.'
       : '99 of 100 · Same command, streams and exit code.'
-  $('exit').textContent = rare ? '1 OUTLIER' : 'EXIT 1 × 100'
+  $('exit').textContent = rare ? '1 ORIGINAL RETRIEVED' : 'EXIT 1 × 100'
   showPosition(i)
 }
 $('find').onclick = () => {
@@ -123,7 +123,7 @@ $('shuffle-btn').onclick = () => {
   }
   draw()
   choose(null)
-  $('note').textContent = 'Tiles shuffled. The original log numbers and PIDs stay fixed.'
+  $('note').textContent = 'Tiles shuffled. Each number still points to the same original log.'
 }
 function show(title, nodes) {
   $('dialog-title').textContent = title
@@ -142,7 +142,7 @@ function inspect(i) {
   const save = render('button', 'Save original JSONL ↘')
   save.className = 'text'
   save.onclick = () => download('event-' + (i + 1) + '.jsonl', resp.record)
-  show('Log ' + (i + 1) + ' · PID ' + item.row.pid, [
+  show('Event #' + (i + 1) + (i === outlier ? ' · Missing email' : ' · Duplicate email'), [
     render(
       'p',
       'Exit ' +
@@ -150,7 +150,9 @@ function inspect(i) {
         ' · ' +
         countById.get(i) +
         (countById.get(i) === 1 ? ' matching event.' : ' matching events.') +
-        ' Log commands are never executed.',
+        ' Source PID: ' +
+        item.row.pid +
+        '. Commands in logs are never executed.',
     ),
     render('h3', 'Original stderr'),
     render('pre', item.row.stderr),
@@ -230,6 +232,21 @@ function labels(set, key) {
 }
 $('verdict').textContent = labels(proof.verdict, 'label')
 $('console').textContent = labels(proof.consoleNN, 'status')
+const sizes = groups.map((g) => g.members.length).sort((a, b) => b - a)
+$('split-counts').textContent = sizes[0] + ' matching · ' + sizes[1] + ' different'
+$('sample-stack').textContent = foldExample.stack
+$('stack-tag').textContent = foldExample.tag
+$('stack-bytes').textContent = foldExample.bytes.map(fmt).join(' → ') + ' bytes'
+for (const [i, entry] of foldExample.entries.entries()) {
+  const tr = render('tr', '')
+  tr.append(
+    render('td', '#' + (i + 1)),
+    render('td', String(entry.exit)),
+    render('td', foldExample.tag),
+    render('td', entry.cause),
+  )
+  $('fold-rows').append(tr)
+}
 function download(filename, s) {
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([s], { type: 'application/octet-stream' }))

@@ -94,6 +94,25 @@ test('offline replay contains only the checked public fixture, shared logic and 
   const html = load('./100-failures.html')
   const data = JSON.parse(html.match(/<script type="application\/json" id="run">([\s\S]+?)<\/script>/)[1])
   assert.equal(data.raw, load('./incident/workers.jsonl'))
+  // The second example must be reversible, not three fabricated copies of the same error.
+  assert.ok(data.foldExample, 'missing shared stack from examples/crash.fold')
+  const { stack, entries, tag, bytes } = data.foldExample
+  const original = load('./examples/crash.log')
+  const packet = load('./examples/crash.fold')
+  assert.deepEqual(
+    entries.map((e) => [e.exit, e.cause]),
+    [
+      [1, 'disk full on volume A'],
+      [137, 'disk full on volume A'],
+      [1, 'disk full on volume B'],
+    ],
+  )
+  assert.deepEqual(bytes, [Buffer.byteLength(original), Buffer.byteLength(packet)])
+  assert.equal(entries.map((e) => e.header + '\n' + stack + '\ncause: ' + e.cause + '\n').join(''), original)
+  assert.equal(
+    entries.map((e) => e.header + '\n' + tag + '\ncause: ' + e.cause + '\n').join(''),
+    packet.split('\n---\n')[1],
+  )
   assert.deepEqual(data.proof, JSON.parse(load('./incident/proof.json')))
   assert.equal(data.checks.exactRecoveries, 100)
   assert.equal(data.checks.negativeControls.length, 3)
