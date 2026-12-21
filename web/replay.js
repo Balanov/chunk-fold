@@ -95,14 +95,15 @@ function choose(i) {
   if (row) focusCard(row)
   panel.classList.toggle('found', rare)
   const narrative = rare ? active.rare : active.common
+  $('title').classList.toggle('overview', !picked)
   $('title').replaceChildren(
-    document.createTextNode(picked ? narrative[0] : '100 failures.'),
+    document.createTextNode(picked ? narrative[0] : 'Group repeats.'),
     document.createElement('br'),
-    render('em', picked ? narrative[1] : 'One outlier.'),
+    render('em', picked ? narrative[1] : 'Keep originals.'),
   )
   $('lead').textContent = picked
     ? narrative[2].replace('#N', '#' + (i + 1))
-    : active.lead + ' Chunk Fold compares the output locally.'
+    : active.name + ': 99 jobs returned the same error. One differed. Chunk Fold groups matching output locally and keeps every log available by ID.'
   $('clue').hidden = !picked
   $('clue').textContent = picked ? actual.stderr.split('\n')[0] : ''
   $('find').querySelector('span').textContent = rare ? 'Inspect original' : 'Find the outlier'

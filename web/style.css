@@ -197,6 +197,24 @@ h2 {
 h1 {
   font-size: clamp(52px, 5.97vw, 84px);
 }
+h1.overview {
+  font-size: clamp(37px, 5.36vw, 70px);
+}
+@media (max-width: 780px) {
+  h1.overview { font-size: clamp(34px, 11.4vw, 62px); }
+}
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.sources a, .static-note a {
+  color: var(--blue);
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.static-note { padding-top: 24px; }
 h1 em {
   font-style: normal;
   color: var(--blue);

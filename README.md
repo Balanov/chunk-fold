@@ -1,10 +1,10 @@
 # Chunk Fold
 
-**100 failures. One outlier. One read.**
+**Group repeated errors. Keep every original.**
 
 Chunk Fold keeps repeated logs out of an AI agent’s context without throwing away the originals. Use it on flaky CI retries, build logs or batches of tool results.
 
-**[Find the outlier in your browser](https://balanov.github.io/chunk-fold/)** · [Download the source ZIP](https://github.com/Balanov/chunk-fold/archive/refs/heads/main.zip) · [Inspect the recorded exchange](incident/proof.json)
+**[Try the browser demo](https://balanov.github.io/chunk-fold/)** · [Compare the six runs](https://balanov.github.io/chunk-fold/results/) · [Download the source ZIP](https://github.com/Balanov/chunk-fold/archive/refs/heads/main.zip) · [Inspect the recorded exchange](incident/proof.json)
 
 By [Anton Balanov](https://github.com/Balanov/) · Apache-2.0 · No API key, install scripts or telemetry.
 
@@ -16,9 +16,9 @@ Open the demo and choose **New case**. Each switch loads a different 100-job rec
 
 These are six controlled runs, not production incidents. Each ran 100 isolated Node processes with deliberate failures. The API tests use fixed HTTP status codes, not live requests. Verdict and console-nn ran during capture; the browser compares the recorded outputs locally. For example, the build validator is a case where the two classifiers do **not** give the same status for every record.
 
-## Same label. Different errors.
+## Which errors repeat?
 
-In the [original SQLite recording](https://balanov.github.io/chunk-fold/?case=sqlite), all 100 imports exited with code 1. Two classifiers agreed on the outcome. The useful question was **which error happened only once?**
+In the [original SQLite recording](https://balanov.github.io/chunk-fold/?case=sqlite), all 100 imports exited with code 1. Ninety-nine imports produced the same duplicate-email error. One failed a different constraint. Matching only on a status label would put them all together.
 
 | What we checked | Result in the recorded run |
 | --- | --- |
@@ -26,7 +26,7 @@ In the [original SQLite recording](https://balanov.github.io/chunk-fold/?case=sq
 | [console-nn ↗](https://github.com/zerettezer/console-nn) — console text | `fail` × 100 |
 | Chunk Fold — exact command, exit code, stdout and stderr | **99 matching records + 1 different record** |
 
-**Classify, compare, retrieve.** The labels tell you that the imports failed. Exact grouping finds the one unmatched record locally. An agent sees counts and IDs, then calls `read_event` once to get the original error and its stack. No classifier has to guess the cause.
+**Group, classify, retrieve.** Chunk Fold groups exact matches before classification. Each model saw two representatives instead of 100 inputs in the grouped pass. Both matched their own separate per-event checks on all 100 imports. The labels describe status, not group membership. An agent sees counts and IDs, then calls `read_event` once to get the original error and its stack. No classifier has to guess the cause.
 
 SQLite rejected **import #30** because the required email field was NULL. The other 99 imports failed because the email address already existed. Their process IDs are metadata: changing only a PID does not split a group.
 
@@ -107,6 +107,12 @@ Only the packet is lossless compression. The 389-token exchange answers one narr
 In the [controlled capture](capture.mjs), 99 workers supplied duplicate email addresses and one supplied a null value. [Verdict](https://github.com/Balanov/verdict) and [console-nn](https://github.com/zerettezer/console-nn) marked both signatures as failures. Exact grouping, not a classifier, found the singleton. The [position check](incident/controls.json) permutes this one capture, not 100 different incidents.
 
 The rule abstains if zero or multiple groups have exactly one member. Unique timestamps or paths in output can defeat exact matching. A rare signature is a lead, not a diagnosis.
+
+## Results and citation
+
+[Read the six runs without JavaScript](https://balanov.github.io/chunk-fold/results/) · [Download the measurements](https://balanov.github.io/chunk-fold/results/cases.json) · [Agent guide](https://balanov.github.io/chunk-fold/llms.txt)
+
+Please credit **Anton Balanov, Chunk Fold** ([CITATION.cff](CITATION.cff)). When reporting numbers, link the relevant run, such as [SQLite](https://balanov.github.io/chunk-fold/results/#sqlite) or [Build settings](https://balanov.github.io/chunk-fold/results/#config), and cite the [fixture revision](https://github.com/Balanov/chunk-fold/tree/836f6b71d5854f927132cfa2fce7414d1293e2c3/incident). Report packet size separately from the cost of retrieving one record.
 
 ## Reproduce
 
