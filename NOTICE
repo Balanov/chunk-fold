@@ -15,6 +15,10 @@ Bundled for local use; MIT, see vendor/tokenizer-LICENSE.
 Outfit and JetBrains Mono fonts: SIL Open Font License 1.1.
 See web/outfit.OFL and web/jetbrains-mono.OFL, also in the HTML credits.
 
+sax 1.4.3, Isaac Z. Schlueter and contributors (lib/sax.js as vendor/sax.cjs).
+https://www.npmjs.com/package/sax/v/1.4.3
+Blue Oak Model License 1.0.0, see vendor/sax-LICENSE.md.
+
 The optional console-nn integration uses an operator-supplied copy.
 The sample contains captured predictions, not console-nn code or weights.
 https://github.com/zerettezer/console-nn/tree/8b6f0bbb4d0f4504915f0bf7071b4dd25c577058

@@ -18,6 +18,10 @@ const help = [
   '  chunk-fold get --sample <event-id>      Read one original record from that capture.',
   '',
   'Your own logs:',
+  '  chunk-fold ci FILE [--details]         Analyze failures without making JSONL first.',
+  '    --format auto|vitest|jest|pytest|junit|jsonl|log (pytest = pytest-json-report).',
+  '    --details includes untrusted messages, locations and variable values. Keep private.',
+  '    Raw log markers are not test counts. Similarity is not a root-cause diagnosis.',
   '  chunk-fold index batch.jsonl            List exact groups and event IDs.',
   '  chunk-fold get batch.jsonl <event-id>   Return original JSONL including its line ending.',
   '  chunk-fold probe batch.jsonl            Measure a single lookup or report no unique outlier.',
@@ -42,6 +46,20 @@ const help = [
 async function main() {
   if (['pack', 'unpack', 'stats', 'verdict'].includes(process.argv[2])) {
     await import('./chunks.mjs')
+    return
+  }
+  if (process.argv[2] === 'ci') {
+    const { positionals, values } = parseArgs({
+      args: process.argv.slice(3),
+      allowPositionals: true,
+      options: { format: { type: 'string', default: 'auto' }, details: { type: 'boolean' } },
+    })
+    if (positionals.length !== 1) throw Error('Use ci FILE [--format FORMAT] [--details]')
+    const file = positionals[0]
+    const stat = statSync(file)
+    if (!stat.isFile() || stat.size > MAX) throw Error('Expected a regular report of at most 4 MiB')
+    const { analyzeCI } = await import('./reports.mjs')
+    process.stdout.write(wire(analyzeCI(readFileSync(file), values)))
     return
   }
   const { positionals, values } = parseArgs({

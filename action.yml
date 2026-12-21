@@ -1,0 +1,15 @@
+name: Chunk Fold
+description: Group repeated CI diagnostics in a GitHub job summary without printing raw messages.
+author: Anton Balanov
+inputs:
+  report:
+    description: Relative path inside the workspace to one UTF-8 test report, JSONL batch or CI log.
+    required: false
+    default: test-results.json
+  format:
+    description: 'auto, vitest, jest, pytest (pytest-json-report), junit, jsonl or log.'
+    required: false
+    default: auto
+runs:
+  using: node24
+  main: action.mjs

@@ -1,0 +1,210 @@
+{
+  "node": "v24.24.0",
+  "execution": "Local processes from action.yml, not a hosted GitHub Actions run",
+  "vitestExit": 1,
+  "actionExit": 0,
+  "stepsWouldRetainFailure": true,
+  "runs": [
+    {
+      "file": "test-results.json",
+      "mode": "jest-compatible",
+      "failedTests": 3,
+      "otherErrors": 0,
+      "records": 3,
+      "exact": 3,
+      "patterns": 2,
+      "byteExact": true,
+      "actionExit": 0
+    },
+    {
+      "file": "vitest.json",
+      "mode": "jest-compatible",
+      "failedTests": 3,
+      "otherErrors": 0,
+      "records": 3,
+      "exact": 3,
+      "patterns": 2,
+      "byteExact": true,
+      "actionExit": 0
+    },
+    {
+      "file": "jest.json",
+      "mode": "jest-compatible",
+      "failedTests": 3,
+      "otherErrors": 0,
+      "records": 3,
+      "exact": 3,
+      "patterns": 2,
+      "byteExact": true,
+      "actionExit": 0
+    },
+    {
+      "file": "pytest.json",
+      "mode": "pytest",
+      "failedTests": 3,
+      "otherErrors": 0,
+      "records": 3,
+      "exact": 3,
+      "patterns": 2,
+      "byteExact": true,
+      "actionExit": 0
+    },
+    {
+      "file": "pytest-suite.json",
+      "mode": "pytest",
+      "failedTests": 0,
+      "otherErrors": 1,
+      "records": 1,
+      "exact": 1,
+      "patterns": 1,
+      "byteExact": true,
+      "actionExit": 0
+    },
+    {
+      "file": "jest-suite.json",
+      "mode": "jest-compatible",
+      "failedTests": 0,
+      "otherErrors": 1,
+      "records": 1,
+      "exact": 1,
+      "patterns": 1,
+      "byteExact": true,
+      "actionExit": 0
+    },
+    {
+      "file": "vitest-suite.json",
+      "mode": "jest-compatible",
+      "failedTests": 0,
+      "otherErrors": 1,
+      "records": 1,
+      "exact": 1,
+      "patterns": 1,
+      "byteExact": true,
+      "actionExit": 0
+    },
+    {
+      "file": "pytest.xml",
+      "mode": "junit",
+      "failedTests": 3,
+      "otherErrors": 0,
+      "records": 3,
+      "exact": 3,
+      "patterns": 2,
+      "byteExact": true,
+      "actionExit": 0
+    },
+    {
+      "file": "pytest-suite.xml",
+      "mode": "junit",
+      "failedTests": 0,
+      "otherErrors": 1,
+      "records": 1,
+      "exact": 1,
+      "patterns": 1,
+      "byteExact": true,
+      "actionExit": 0
+    },
+    {
+      "file": "dual.xml",
+      "mode": "junit",
+      "failedTests": 1,
+      "otherErrors": 1,
+      "records": 2,
+      "exact": 2,
+      "patterns": 2,
+      "byteExact": true,
+      "actionExit": 0
+    },
+    {
+      "file": "dual.json",
+      "mode": "pytest",
+      "failedTests": 1,
+      "otherErrors": 1,
+      "records": 2,
+      "exact": 2,
+      "patterns": 2,
+      "byteExact": true,
+      "actionExit": 0
+    },
+    {
+      "file": "job-127604746336.log",
+      "mode": "log",
+      "failedTests": null,
+      "otherErrors": null,
+      "records": 4,
+      "exact": 4,
+      "patterns": 4,
+      "byteExact": true,
+      "actionExit": 0
+    },
+    {
+      "file": "job-156544738894.log",
+      "mode": "log",
+      "failedTests": null,
+      "otherErrors": null,
+      "records": 7,
+      "exact": 7,
+      "patterns": 7,
+      "byteExact": true,
+      "actionExit": 0
+    },
+    {
+      "file": "job-156544738952.log",
+      "mode": "log",
+      "failedTests": null,
+      "otherErrors": null,
+      "records": 7,
+      "exact": 7,
+      "patterns": 7,
+      "byteExact": true,
+      "actionExit": 0
+    },
+    {
+      "file": "job-156762729319.log",
+      "mode": "log",
+      "failedTests": null,
+      "otherErrors": null,
+      "records": 13,
+      "exact": 13,
+      "patterns": 5,
+      "byteExact": true,
+      "actionExit": 0
+    },
+    {
+      "file": "job-156762729236.log",
+      "mode": "log",
+      "failedTests": null,
+      "otherErrors": null,
+      "records": 7,
+      "exact": 7,
+      "patterns": 4,
+      "byteExact": true,
+      "actionExit": 0
+    }
+  ],
+  "frameworks": {
+    "vitest": "4.0.18",
+    "jest": "30.2.0",
+    "pytest": "8.4.2",
+    "pytest-json-report": "1.5.0"
+  },
+  "notes": [
+    "First entry: separate end-to-end Vitest run. Next ten entries: controlled test reports from local runners. Final five: real archived CI job text files, listed in ci-preservation.json.",
+    "The action exit code measures analysis only; the test step is not configured to ignore failures. Marker records are not test counts.",
+    "The two Jest jobs each contain a cluster of three assertion retry annotations (three timestamp and duration variants). The expected file is a.test.js on shard 3 and b.test.js on shard 4."
+  ],
+  "consumerCheck": {
+    "mode": "Local, fresh project with the runtime-only ZIP at .github/actions/chunk-fold/",
+    "testCommand": "npx --no-install vitest run --reporter=default --reporter=json --outputFile=test-results.json",
+    "filesDiscovered": [
+      "consumer.test.js"
+    ],
+    "tests": 1,
+    "vitestExit": 1,
+    "actionExit": 0,
+    "failedTests": 1,
+    "otherErrors": 0,
+    "pattern": "Assertion",
+    "runtimeZipSha256": "56015f529d9c50e81b1fa2846c187ff8756b2e4d6f6ab7fe665f18c6f6b02e55"
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "baseline": "9a704afa5f8f640cfefc949c75b868e5d365d21d",
+  "scope": "Complete job text entries from GitHub run ZIPs. No filtering, concatenation or normalization. Not runner stdout before GitHub processing.",
+  "jobs": [
+    {
+      "repo": "Balanov/shim",
+      "run": "41767267424",
+      "attempt": 3,
+      "head": "7ab4d7a3371efd760573deaaf69a6dbd78a68ce5",
+      "checkout": "c0fbc819ffd9731dd465a25d2d67c933de5bfbc3",
+      "job": "127604746336",
+      "entry": "0_test (ubuntu-latest).txt",
+      "url": "https://github.com/Balanov/shim/actions/runs/41767267424/job/127604746336",
+      "sha256": "01ddbb51fb111b49003d67abed31df131d07ce6f8e489cfc2b9d257b8256557f",
+      "restoredSha256": "01ddbb51fb111b49003d67abed31df131d07ce6f8e489cfc2b9d257b8256557f",
+      "packetSha256": "01ddbb51fb111b49003d67abed31df131d07ce6f8e489cfc2b9d257b8256557f",
+      "byteExact": true,
+      "folded": false,
+      "blocks": 0,
+      "references": 0,
+      "bytes": [
+        16368,
+        16368
+      ],
+      "o200k_base": [
+        6903,
+        6903
+      ],
+      "LF": 230,
+      "CRLF": 0,
+      "utf8BOM": true,
+      "checks": [
+        {
+          "literal": "--- FAIL: TestStdioMCPTool (0.01s)",
+          "original": 1,
+          "packet": 1,
+          "decoded": 1
+        },
+        {
+          "literal": "manager_test.go:68: unexpected result: \"\" MCP server closed stdio: ",
+          "original": 1,
+          "packet": 1,
+          "decoded": 1
+        },
+        {
+          "literal": "FAIL\tgithub.com/Balanov/shim/internal/mcp\t0.016s",
+          "original": 1,
+          "packet": 1,
+          "decoded": 1
+        },
+        {
+          "literal": "##[error]Process completed with exit code 1.",
+          "original": 1,
+          "packet": 1,
+          "decoded": 1
+        }
+      ]
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "run": "50730961140",
+      "attempt": 1,
+      "head": "f6fc9d6ee8378c7add09c971f520e2558def3dc0",
+      "checkout": "1751d3a0a6a3a47ef369f3089fdddecf4b74b8ab",
+      "job": "156544738894",
+      "entry": "24_build (windows-py310-pluggy).txt",
+      "url": "https://github.com/pytest-dev/pytest/actions/runs/50730961140/job/156544738894",
+      "sha256": "6c2b3137a0b834162cd3d3e2404c704633eb9efa6f9bf72466965a9ea5fa46f5",
+      "restoredSha256": "6c2b3137a0b834162cd3d3e2404c704633eb9efa6f9bf72466965a9ea5fa46f5",
+      "packetSha256": "6c2b3137a0b834162cd3d3e2404c704633eb9efa6f9bf72466965a9ea5fa46f5",
+      "byteExact": true,
+      "folded": false,
+      "blocks": 0,
+      "references": 0,
+      "bytes": [
+        138555,
+        138555
+      ],
+      "o200k_base": [
+        84255,
+        84255
+      ],
+      "LF": 970,
+      "CRLF": 963,
+      "utf8BOM": true,
+      "checks": [
+        {
+          "literal": "FAILED test_pytester_user_site_ignores_hidden_pth.py::test_user_site_startup",
+          "original": 1,
+          "packet": 1,
+          "decoded": 1
+        },
+        {
+          "literal": "E       assert 1 == 0",
+          "original": 1,
+          "packet": 1,
+          "decoded": 1
+        },
+        {
+          "literal": ":878: AssertionError",
+          "original": 1,
+          "packet": 1,
+          "decoded": 1
+        },
+        {
+          "literal": "AssertionError: assert {'passed': 0,",
+          "original": 2,
+          "packet": 2,
+          "decoded": 2
+        },
+        {
+          "literal": "##[error]Process completed with exit code 1.",
+          "original": 1,
+          "packet": 1,
+          "decoded": 1
+        }
+      ]
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "run": "50730961140",
+      "attempt": 1,
+      "head": "f6fc9d6ee8378c7add09c971f520e2558def3dc0",
+      "checkout": "1751d3a0a6a3a47ef369f3089fdddecf4b74b8ab",
+      "job": "156544738952",
+      "entry": "31_build (windows-py310-xdist).txt",
+      "url": "https://github.com/pytest-dev/pytest/actions/runs/50730961140/job/156544738952",
+      "sha256": "bfcc7ad92dc8dc975a131635985921c32881f796bd7e46a56f004679dc50c3fc",
+      "restoredSha256": "bfcc7ad92dc8dc975a131635985921c32881f796bd7e46a56f004679dc50c3fc",
+      "packetSha256": "bfcc7ad92dc8dc975a131635985921c32881f796bd7e46a56f004679dc50c3fc",
+      "byteExact": true,
+      "folded": false,
+      "blocks": 0,
+      "references": 0,
+      "bytes": [
+        139452,
+        139452
+      ],
+      "o200k_base": [
+        84659,
+        84659
+      ],
+      "LF": 988,
+      "CRLF": 981,
+      "utf8BOM": true,
+      "checks": [
+        {
+          "literal": "FAILED test_pytester_user_site_ignores_hidden_pth.py::test_user_site_startup",
+          "original": 1,
+          "packet": 1,
+          "decoded": 1
+        },
+        {
+          "literal": "E       assert 1 == 0",
+          "original": 1,
+          "packet": 1,
+          "decoded": 1
+        },
+        {
+          "literal": ":878: AssertionError",
+          "original": 1,
+          "packet": 1,
+          "decoded": 1
+        },
+        {
+          "literal": "AssertionError: assert {'passed': 0,",
+          "original": 2,
+          "packet": 2,
+          "decoded": 2
+        },
+        {
+          "literal": "##[error]Process completed with exit code 1.",
+          "original": 1,
+          "packet": 1,
+          "decoded": 1
+        }
+      ]
+    },
+    {
+      "repo": "jestjs/jest",
+      "run": "50796976582",
+      "attempt": 1,
+      "head": "a47fa649a8f20e79f7740d59941e2388cfe89a51",
+      "checkout": "a47fa649a8f20e79f7740d59941e2388cfe89a51",
+      "job": "156762729319",
+      "entry": "5_test-ubuntu _ Node nightly on ubuntu-latest (3_4).txt",
+      "url": "https://github.com/jestjs/jest/actions/runs/50796976582/job/156762729319",
+      "sha256": "4da89f1ece45e292b9c44cf2b24e9e1403144c358254a1b69267786925ecefae",
+      "restoredSha256": "4da89f1ece45e292b9c44cf2b24e9e1403144c358254a1b69267786925ecefae",
+      "packetSha256": "cbefc739c2e14f837b0b1a4f02189304b4acce9f4dfabed02a8e2819beabbdaf",
+      "byteExact": true,
+      "folded": true,
+      "blocks": 2,
+      "references": 6,
+      "bytes": [
+        69147,
+        66636
+      ],
+      "o200k_base": [
+        31254,
+        30659
+      ],
+      "LF": 832,
+      "CRLF": 0,
+      "utf8BOM": true,
+      "checks": [
+        {
+          "literal": "detectLeaksSourceMaps.test.ts",
+          "original": 15,
+          "packet": 13,
+          "decoded": 15
+        },
+        {
+          "literal": "##[error]expect(received).toMatch(expected)",
+          "original": 3,
+          "packet": 3,
+          "decoded": 3
+        },
+        {
+          "literal": "PASS\\s__tests__\\/a.test.js",
+          "original": 15,
+          "packet": 13,
+          "decoded": 15
+        },
+        {
+          "literal": "Your test suite is leaking memory. Please ensure all references are cleaned.",
+          "original": 18,
+          "packet": 14,
+          "decoded": 18
+        },
+        {
+          "literal": "##[error]Final attempt failed. Child_process exited with error code 1",
+          "original": 1,
+          "packet": 1,
+          "decoded": 1
+        }
+      ]
+    },
+    {
+      "repo": "jestjs/jest",
+      "run": "50796976582",
+      "attempt": 1,
+      "head": "a47fa649a8f20e79f7740d59941e2388cfe89a51",
+      "checkout": "a47fa649a8f20e79f7740d59941e2388cfe89a51",
+      "job": "156762729236",
+      "entry": "8_test-ubuntu _ Node nightly on ubuntu-latest (4_4).txt",
+      "url": "https://github.com/jestjs/jest/actions/runs/50796976582/job/156762729236",
+      "sha256": "3773c932bd2a4c64fa678c0ba8187bf1fdae19fce60f5f0073caf3a857974eb5",
+      "restoredSha256": "3773c932bd2a4c64fa678c0ba8187bf1fdae19fce60f5f0073caf3a857974eb5",
+      "packetSha256": "7abe1403e94a342461ab6caa2d02c181118a236ef2d1a3557da55767b11ec992",
+      "byteExact": true,
+      "folded": true,
+      "blocks": 2,
+      "references": 6,
+      "bytes": [
+        73745,
+        72039
+      ],
+      "o200k_base": [
+        32029,
+        31611
+      ],
+      "LF": 854,
+      "CRLF": 0,
+      "utf8BOM": true,
+      "checks": [
+        {
+          "literal": "jestEnvironmentJsdom.test.ts",
+          "original": 15,
+          "packet": 13,
+          "decoded": 15
+        },
+        {
+          "literal": "##[error]expect(received).toMatch(expected)",
+          "original": 3,
+          "packet": 3,
+          "decoded": 3
+        },
+        {
+          "literal": "PASS\\s__tests__\\/b.test.js",
+          "original": 15,
+          "packet": 13,
+          "decoded": 15
+        },
+        {
+          "literal": "Your test suite is leaking memory. Please ensure all references are cleaned.",
+          "original": 9,
+          "packet": 7,
+          "decoded": 9
+        },
+        {
+          "literal": "##[error]Final attempt failed. Child_process exited with error code 1",
+          "original": 1,
+          "packet": 1,
+          "decoded": 1
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "jobs": 5,
+    "folded": 2,
+    "bytes": [
+      437267,
+      433050
+    ],
+    "o200k_base": [
+      239100,
+      238087
+    ],
+    "checks": 24,
+    "counts": {
+      "original": 111,
+      "packet": 97,
+      "decoded": 111
+    }
+  }
+}

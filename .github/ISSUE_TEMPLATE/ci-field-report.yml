@@ -1,0 +1,39 @@
+name: CI field report
+description: Tell us what worked or failed on your own CI input, without sharing logs.
+title: "CI field report: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public issue. Do not include raw logs, secrets, internal URLs or customer data.
+        A result with no repeats or a wrong grouping is just as useful as a positive result.
+  - type: dropdown
+    id: usage
+    attributes:
+      label: What did you try?
+      options:
+        - One-off analysis on my own data
+        - Integration into a recurring workflow
+        - Independent reproduction of a published result
+        - Tried the included example only
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Version and input format
+      placeholder: e.g. action commit SHA, pytest JUnit XML
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: Counts, missed differences and false merges are useful. No logs, please.
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Optional public workflow or reproduction URL
+      description: Only share a link that is already public and safe to share.

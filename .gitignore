@@ -9,3 +9,6 @@ node_modules/
 !incident/workers.jsonl
 !incident/workers.fold
 __pycache__/
+/test-results.xml
+/demo.xml
+/.venv/
