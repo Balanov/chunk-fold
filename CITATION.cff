@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite Chunk Fold when using the software. For measurements, also cite the run and recording revision at https://balanov.github.io/chunk-fold/results/."
+type: software
+title: "Chunk Fold"
+authors:
+  - given-names: "Anton"
+    family-names: "Balanov"
+    website: "https://github.com/Balanov"
+repository-code: "https://github.com/Balanov/chunk-fold"
+url: "https://balanov.github.io/chunk-fold/"
+license: Apache-2.0
+abstract: "Local CLI for grouping repeated JSONL tool results, retrieving original events by ID and folding repeated text blocks reversibly."
+keywords:
+  - log deduplication
+  - continuous integration
+  - AI agents
+  - JSONL

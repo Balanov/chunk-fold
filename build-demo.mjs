@@ -6,6 +6,7 @@ import { openCase } from './web/rounds.mjs'
 import { firstLineCost, checkPositions } from './controls.mjs'
 import { buildIndex, measureOne } from './agent.mjs'
 import { pack } from './fold.mjs'
+import { discovery } from './web/discovery.mjs'
 const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8')
 const raw = read('./incident/workers.jsonl'),
   proof = JSON.parse(read('./incident/proof.json'))
@@ -108,10 +109,27 @@ const data = JSON.stringify({
   checks,
   licenses: { Outfit: read('./web/outfit.OFL'), 'JetBrains Mono': read('./web/jetbrains-mono.OFL') },
 }).replaceAll('<', '\\u003c')
+// Reuse the demo's bundled fonts and preserve both font licenses in the standalone report.
+const faces = css.slice(0, css.indexOf(':root'))
+const licenses = ['outfit', 'jetbrains-mono'].map((name) => read('./web/' + name + '.OFL')).join('\n')
+const report = discovery(
+  cases,
+  checks,
+  read('./web/results.html'),
+  faces + read('./web/results.css') + '\n/*\n' + licenses + '\n*/',
+)
 const html = read('./web/page.html')
+  .replace('<!--SQLITE_EVIDENCE-->', () => report.sqlite)
   .replace('/*STYLES*/', () => css)
   .replace('DATA_JSON', () => data)
   .replace('/*APP*/', () => code)
-writeFileSync(new URL('./100-failures.html', import.meta.url), html)
+for (const [path, content] of [
+  ['100-failures.html', html],
+  ['results/index.html', report.html],
+  ['results/cases.json', report.json],
+  ['llms.txt', report.guide],
+  ['sitemap.xml', report.sitemap],
+])
+  writeFileSync(new URL(path, import.meta.url), content)
 writeFileSync(new URL('./incident/controls.json', import.meta.url), JSON.stringify(checks, null, 2) + '\n')
 console.log('Replay built: ' + Buffer.byteLength(html) + ' bytes; ' + checks.exactRecoveries + ' positions.')

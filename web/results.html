@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>{{title}}</title>
+<meta name="author" content="Anton Balanov">
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{results}}">
+<link rel="alternate" type="application/json" title="Six recorded runs" href="{{results}}cases.json">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Chunk Fold">
+<meta property="og:title" content="{{title}}"><meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{results}}"><meta property="og:image" content="https://opengraph.githubassets.com/1/Balanov/chunk-fold">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23274ee5' d='M2 2h28v7H2zM2 13h22v7H2zM2 24h13v6H2z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{{schema}}</script>
+<style>{{style}}</style>
+</head>
+<body>
+<a href="#runs" class="skip">Skip to the results</a>
+<header><a href="{{site}}" class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M2 2h28v7H2zM2 13h22v7H2zM2 24h13v6H2z"/></svg>Chunk Fold</a><nav aria-label="Report"><a href="#runs">Results</a><a href="#method">Method</a><a href="#cite">Cite</a></nav><a class="demo" href="{{site}}">Try the demo →</a></header>
+<main>
+<section class="intro" aria-labelledby="headline">
+<div><div class="eyebrow">Log deduplication · SQLite</div>
+<h1 id="headline">One stack.<br><em>Two errors.</em></h1>
+<p>All 100 imports failed. The stack traces matched, but the first line exposed two different database constraints.</p>
+<div class="byline">By <a href="https://github.com/Balanov">Anton Balanov</a> · Apache-2.0</div></div>
+<div class="trace">
+<div class="trace-top"><span>stderr</span><span>100 imports · exit 1</span></div>
+<div class="trace-line"><b>99×</b><code>{{repeated}}</code></div>
+<div class="trace-line"><b>1×</b><code>{{single}}</code></div>
+<details><summary>{{frames}} shared stack frames</summary><pre>{{stack}}</pre></details>
+<div class="trace-foot"><span>Exact groups: 2</span><a href="{{site}}?case=sqlite">Inspect the logs →</a></div>
+</div>
+</section>
+<section id="runs"><div class="section-head"><h2>Six recorded runs</h2><a class="download" href="{{results}}cases.json">Results JSON ↓</a></div>
+<p>Each run used 100 isolated Node.js processes with deliberate failures. Compare all the logs, a reversible packet of the same logs, and a separate exchange that retrieves just one original.</p>
+<p class="legend"><strong>Tokens:</strong> o200k_base · <strong>Labels:</strong> Verdict / console-nn · <strong>One read:</strong> index + request + response</p>
+<table><caption>Token counts, diagnostic groups and recorded statuses for each run</caption>
+<thead><tr><th scope="col">Case</th><th scope="col">All logs</th><th scope="col">Packet</th><th scope="col">One read</th></tr></thead>
+{{cases}}
+</table>
+<p class="note">The API test used local assertions against fixed HTTP status codes. No live service was involved. These are six controlled workloads, not a sample of production incidents.</p></section>
+<section id="method"><h2>What the counts mean</h2><div class="columns">
+<div><h3>What counts as a repeat?</h3><p>Chunk Fold compares the command, exit code, stdout and stderr. Process IDs stay in the original records. Equal output does not prove a shared root cause. Timestamps and paths can split otherwise similar logs.</p>
+<h3>What can you recover?</h3><p>{{sqlite}} The packet includes its dictionary. Unpacking restored the exact input bytes in every run. The lookup includes a tool description and compact JSON messages with line endings.</p></div>
+<div><h3>What did the models do?</h3><p>Grouping reduced {{events}} events to {{inputs}} representative inputs per classifier. At capture time, <a href="https://github.com/Balanov/verdict">Verdict</a> and <a href="https://github.com/zerettezer/console-nn">console-nn</a> each matched their own per-event results on all {{events}} records. This checks reuse, not diagnostic accuracy. Neither classifier selected the groups.</p>
+<h3>When does the rule decline?</h3><p>If exactly one group has a single record, the rule retrieves it by ID. It made no choice when every error repeated or every message differed. Moving the same SQLite exception through {{positions}} positions gave {{positions}} exact recoveries in {{low}}–{{high}} tokens. No LLM was called or billed.</p></div>
+</div></section>
+<section class="reproduce" id="reproduce"><div><h2>Reproduce the results</h2><p>Use Node.js 22.18+ and Git. No npm install or API key is needed. The build checks the six captures using local Verdict predictions and recorded console-nn output. The controls test one SQLite batch, not 100 independent incidents.</p><p><a href="{{source}}controls.mjs">Control code ↗</a> · <a href="{{source}}capture.mjs">Capture code ↗</a></p></div>
+<pre><code>git clone {{repo}}.git
+cd chunk-fold
+git checkout {{revision}}
+node build-demo.mjs
+node controls.mjs
+node triage.mjs demo</code></pre></section>
+<section id="cite"><h2>Cite Chunk Fold</h2><p>Anton Balanov. <cite>Chunk Fold: local log deduplication for CI and AI agents.</cite> Software and controlled examples, 2026. <a href="{{results}}">{{results}}</a></p><p>For a specific measurement, link the case name above and include the <a href="{{repo}}/tree/{{revision}}/incident">recording revision <code>836f6b71</code></a>. A lookup is not a replacement for all the logs.</p>
+<div class="resources"><a href="{{repo}}/blob/main/CITATION.cff">Citation file</a><a href="{{results}}cases.json">JSON data</a><a href="{{site}}llms.txt">Agent guide</a><a href="{{repo}}">Source on GitHub ↗</a></div></section>
+</main><footer><a href="{{site}}">← Chunk Fold demo</a><a href="#headline">Back to top ↑</a></footer>
+</body></html>
