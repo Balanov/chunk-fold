@@ -4,16 +4,17 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="author" content="Anton Balanov">
-<meta name="description" content="Find unusual failures in JSONL logs, fold repeated stack traces losslessly and retrieve original tool output by ID. Try six local demos or run the Node.js CLI.">
+<meta name="description" content="Group repeated CI errors and AI tool logs locally. Fold shared stack traces, retrieve original JSONL by ID and check six recorded runs with the Node.js CLI.">
 <link rel="canonical" href="https://balanov.github.io/chunk-fold/">
+<link rel="alternate" type="application/json" title="Six recorded runs" href="https://balanov.github.io/chunk-fold/results/cases.json">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Chunk Fold">
-<meta property="og:title" content="100 failures. One outlier. Find it with Chunk Fold.">
-<meta property="og:url" content="https://balanov.github.io/chunk-fold/"><meta property="og:description" content="Find unusual failures in JSONL logs, fold repeated stack traces losslessly and retrieve original tool output by ID. Try six local demos or run the Node.js CLI.">
+<meta property="og:title" content="Chunk Fold — Group repeated errors and keep every original">
+<meta property="og:url" content="https://balanov.github.io/chunk-fold/"><meta property="og:description" content="Group repeated CI errors and AI tool logs locally. Fold shared stack traces, retrieve original JSONL by ID and check six recorded runs with the Node.js CLI.">
 <meta property="og:image" content="https://opengraph.githubassets.com/1/Balanov/chunk-fold">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="Chunk Fold by Anton Balanov on GitHub">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Chunk Fold — JSONL Log Deduplication for AI Agents and CI"><meta name="twitter:description" content="Find unusual failures in JSONL logs, fold repeated stack traces losslessly and retrieve original tool output by ID. Try six local demos or run the Node.js CLI."><meta name="twitter:image" content="https://opengraph.githubassets.com/1/Balanov/chunk-fold">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Chunk Fold — JSONL Log Deduplication for AI Agents and CI"><meta name="twitter:description" content="Group repeated CI errors and AI tool logs locally. Fold shared stack traces, retrieve original JSONL by ID and check six recorded runs with the Node.js CLI."><meta name="twitter:image" content="https://opengraph.githubassets.com/1/Balanov/chunk-fold">
 <title>Chunk Fold — JSONL Log Deduplication for AI Agents and CI</title>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chunk Fold","url":"https://balanov.github.io/chunk-fold/","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"Find unusual failures in JSONL logs, fold repeated stack traces losslessly and retrieve original tool output by ID. Try six local demos or run the Node.js CLI.","author":{"@type":"Person","name":"Anton Balanov","url":"https://github.com/Balanov/"},"license":"https://www.apache.org/licenses/LICENSE-2.0","softwareRequirements":"A modern browser for the web demo or Node.js 22.18+ for the CLI","installUrl":"https://www.npmjs.com/package/chunk-fold","sameAs":["https://github.com/Balanov/chunk-fold"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chunk Fold","url":"https://balanov.github.io/chunk-fold/","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"Group repeated CI errors and AI tool logs locally. Fold shared stack traces, retrieve original JSONL by ID and check six recorded runs with the Node.js CLI.","author":{"@type":"Person","name":"Anton Balanov","url":"https://github.com/Balanov/"},"license":"https://www.apache.org/licenses/LICENSE-2.0","softwareRequirements":"A modern browser for the web demo or Node.js 22.18+ for the CLI","installUrl":"https://www.npmjs.com/package/chunk-fold","sameAs":["https://github.com/Balanov/chunk-fold"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23274ee5' d='M2 2h28v7H2zM2 13h22v7H2zM2 24h13v6H2z'/%3E%3C/svg%3E">
 <style>@font-face {
   font-family: Outfit;
@@ -214,6 +215,24 @@ h2 {
 h1 {
   font-size: clamp(52px, 5.97vw, 84px);
 }
+h1.overview {
+  font-size: clamp(37px, 5.36vw, 70px);
+}
+@media (max-width: 780px) {
+  h1.overview { font-size: clamp(34px, 11.4vw, 62px); }
+}
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.sources a, .static-note a {
+  color: var(--blue);
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.static-note { padding-top: 24px; }
 h1 em {
   font-style: normal;
   color: var(--blue);
@@ -1686,14 +1705,14 @@ pre {
 <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
 <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c5 0 8 12 13 12h3M3 18h2c2 0 3-2 5-4M14 9c1-2 2-3 4-3h3m-3-3 3 3-3 3m0 6 3 3-3 3"/></symbol>
 </defs></svg>
-<header class="wrap mast"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Chunk Fold</a><nav aria-label="Sections"><a href="#method">How it works</a><a href="#fold">Shared stacks</a><a href="#cost">Token count</a></nav><a class="outline" href="https://github.com/Balanov/chunk-fold" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#open"/></svg></a></header>
+<header class="wrap mast"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Chunk Fold</a><nav aria-label="Sections"><a href="#method">How it works</a><a href="#fold">Shared stacks</a><a href="#cost">Token count</a><a href="https://balanov.github.io/chunk-fold/results/">Results</a></nav><a class="outline" href="https://github.com/Balanov/chunk-fold" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#open"/></svg></a></header>
 <main id="top">
-<noscript>Open this local file in a browser with JavaScript enabled to explore the recorded batch.</noscript>
+<noscript><style>.panel,.toolkit,.action,.payoff,.note,#cost,nav a[href="#cost"],#local-more,#evidence,#legal,.fold-sheet,.case-links{display:none}.hero,.fold-demo{display:block}</style><p class="wrap static-note">The interactive demo needs JavaScript. <a href="https://balanov.github.io/chunk-fold/results/">Read all six runs without JavaScript →</a></p></noscript>
 <section class="wrap hero">
   <div id="story" aria-live="polite">
     <div class="credit">Local log deduplication by <a href="https://github.com/Balanov/" target="_blank" rel="noopener">Anton Balanov <svg class="icon" aria-hidden="true"><use href="#open"/></svg></a></div>
-    <h1 id="title">100 failures.<br><em>One outlier.</em></h1>
-    <p id="lead">Compare 100 failed jobs locally. Find the one different error and retrieve its original stack without sending all 100 logs to an AI agent.</p>
+    <h1 id="title" class="overview">Group repeats.<br><em>Keep originals.</em></h1>
+    <p id="lead">Chunk Fold groups repeated CI errors and AI tool results locally. Retrieve any original by ID or fold shared stack traces without losing a byte.</p>
     <code id="clue" hidden></code>
     <a class="payoff" href="#cost" aria-label="See the token count for one lookup in the example"><strong id="raw"></strong><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><strong id="total"></strong><span>tokens for one lookup</span></a>
     <div class="action"><button id="find" class="primary"><span>Find the outlier</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button id="extra" class="secondary">Try your own logs</button></div>
@@ -1712,13 +1731,14 @@ pre {
 </section>
 <div class="wrap toolkit"><button id="case-link">Copy case link</button><input id="manual-link" aria-label="Link to this public example" readonly hidden><button id="save"><svg class="icon" aria-hidden="true"><use href="#download"/></svg> Case JSONL</button><button id="again">Try your own logs</button><a href="https://github.com/Balanov/chunk-fold#run-the-cli" target="_blank" rel="noopener">Run the CLI ↗</a></div>
 <section class="wrap use-cases" id="cases" aria-labelledby="cases-title">
-  <h2 id="cases-title">Find the outlier in six recorded cases</h2>
-  <p>Each case has a different error and a different answer. Choose one to replay it, or share its link with a teammate.</p>
+  <h2 id="cases-title">Repeated errors in six recorded runs</h2>
+  <p>SQLite rejected 99 imports because the email address already existed and one because the required email field was NULL. The full batch took 17,500 tokens. A reversible packet held all 100 logs in 2,954 tokens. An index and one lookup took 389 tokens and returned just one log.</p>
+  <p class="sources"><a href="https://balanov.github.io/chunk-fold/results/">Compare all six runs →</a><a href="https://balanov.github.io/chunk-fold/results/cases.json">Results JSON</a><a href="https://balanov.github.io/chunk-fold/llms.txt">Agent guide</a></p>
   <div class="case-links"><a href="?case=sqlite">SQLite imports</a><a href="?case=json">JSON parsing</a><a href="?case=http">API tests</a><a href="?case=gzip">Archive checks</a><a href="?case=config">Build settings</a><a href="?case=urls">URL validation</a></div>
 </section>
 <section class="wrap how" id="method" aria-labelledby="how-title">
   <span class="eyebrow">How it works</span>
-  <h2 id="how-title">Same exit code. Different errors.</h2>
+  <h2 id="how-title">What repeats, and what stays separate?</h2>
   <ol class="steps">
     <li><h3>Did it fail?</h3><p id="class-text">Verdict uses the command, exit code and output. console-nn reads the console text. The recorded labels tell you the status, not necessarily the cause.</p></li>
     <li><h3>What repeated?</h3><p>Chunk Fold compares the command, exit code, standard output and error output locally. Here, 99 records match exactly on those fields. One stands alone. Neither classifier chose it.</p></li>
@@ -2002,14 +2022,15 @@ function choose(i) {
   if (row) focusCard(row)
   panel.classList.toggle('found', rare)
   const narrative = rare ? active.rare : active.common
+  $('title').classList.toggle('overview', !picked)
   $('title').replaceChildren(
-    document.createTextNode(picked ? narrative[0] : '100 failures.'),
+    document.createTextNode(picked ? narrative[0] : 'Group repeats.'),
     document.createElement('br'),
-    render('em', picked ? narrative[1] : 'One outlier.'),
+    render('em', picked ? narrative[1] : 'Keep originals.'),
   )
   $('lead').textContent = picked
     ? narrative[2].replace('#N', '#' + (i + 1))
-    : active.lead + ' Chunk Fold compares the output locally.'
+    : active.name + ': 99 jobs returned the same error. One differed. Chunk Fold groups matching output locally and keeps every log available by ID.'
   $('clue').hidden = !picked
   $('clue').textContent = picked ? actual.stderr.split('\n')[0] : ''
   $('find').querySelector('span').textContent = rare ? 'Inspect original' : 'Find the outlier'

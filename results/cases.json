@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "project": "Chunk Fold",
+  "author": {
+    "name": "Anton Balanov",
+    "url": "https://github.com/Balanov"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/Balanov/chunk-fold",
+  "sourceRevision": "836f6b71d5854f927132cfa2fce7414d1293e2c3",
+  "report": "https://balanov.github.io/chunk-fold/results/",
+  "tokenizer": "o200k_base",
+  "method": {
+    "input": "All original JSONL records, processed locally. Deliberate failures in isolated Node.js processes.",
+    "groupBy": [
+      "command",
+      "exit_code",
+      "stdout",
+      "stderr"
+    ],
+    "packet": "Reversible text packet with its dictionary. Unpacking reproduces every input byte.",
+    "firstLinesTokens": "PID, exit code and first stderr line for every event; discards the rest.",
+    "oneRead": "Index and tool description, one read_event request and one full response. Compact JSON plus LF per message. Not the full batch.",
+    "classification": "Recorded Verdict and console-nn CPU int8 outputs, advisory only. Each group uses one representative. focusLine is one-based in the console text.",
+    "limitations": "Controlled examples, not a production sample, LLM evaluation, speed test or estimate of a bill. Exact groups can split on timestamps and paths."
+  },
+  "sqliteControls": {
+    "positions": 100,
+    "oneReadRange": [
+      364,
+      404
+    ],
+    "unit": "one controlled batch, 100 different positions, not 100 independent incidents",
+    "negativeControls": [
+      {
+        "name": "all identical errors",
+        "events": 99,
+        "groups": 1,
+        "reads": 0
+      },
+      {
+        "name": "two uncommon errors",
+        "events": 101,
+        "groups": 2,
+        "reads": 0
+      },
+      {
+        "name": "every message unique",
+        "events": 100,
+        "groups": 100,
+        "reads": 0
+      }
+    ]
+  },
+  "cases": [
+    {
+      "key": "sqlite",
+      "name": "SQLite imports",
+      "setup": "Each import wrote to its own in-memory SQLite database. We supplied a duplicate email address 99 times and a null value once.",
+      "events": 100,
+      "exitCode": 1,
+      "replay": "https://balanov.github.io/chunk-fold/?case=sqlite",
+      "permalink": "https://balanov.github.io/chunk-fold/results/#sqlite",
+      "source": "https://github.com/Balanov/chunk-fold/blob/836f6b71d5854f927132cfa2fce7414d1293e2c3/incident/proof.json",
+      "groups": [
+        {
+          "count": 99,
+          "firstId": "84f6dd7c731c41c6:1",
+          "diagnostic": "Error: UNIQUE constraint failed: users.email",
+          "verdict": "failure",
+          "consoleNN": "fail",
+          "focusLine": 1
+        },
+        {
+          "count": 1,
+          "firstId": "84f6dd7c731c41c6:30",
+          "diagnostic": "Error: NOT NULL constraint failed: users.email",
+          "verdict": "failure",
+          "consoleNN": "fail",
+          "focusLine": 1
+        }
+      ],
+      "input": {
+        "bytes": 57479,
+        "tokens": 17500
+      },
+      "packet": {
+        "bytes": 8566,
+        "tokens": 2954,
+        "byteExact": true
+      },
+      "firstLinesTokens": 1300,
+      "oneRead": {
+        "event": 30,
+        "id": "84f6dd7c731c41c6:30",
+        "indexTokens": 157,
+        "requestTokens": 22,
+        "responseTokens": 210,
+        "tokens": 389
+      },
+      "modelCheck": {
+        "uniqueInputs": 2,
+        "verdictEquivalent": 100,
+        "consoleEquivalent": 100
+      }
+    },
+    {
+      "key": "json",
+      "name": "JSON parsing",
+      "setup": "Node parsed 99 incomplete objects and one object with a trailing comma. Each input caused a genuine JSON syntax error.",
+      "events": 100,
+      "exitCode": 1,
+      "replay": "https://balanov.github.io/chunk-fold/?case=json",
+      "permalink": "https://balanov.github.io/chunk-fold/results/#json",
+      "source": "https://github.com/Balanov/chunk-fold/blob/836f6b71d5854f927132cfa2fce7414d1293e2c3/incident/json.json",
+      "groups": [
+        {
+          "count": 99,
+          "firstId": "c206878809769697:1",
+          "diagnostic": "SyntaxError: Unexpected end of JSON input",
+          "verdict": "failure",
+          "consoleNN": "fail",
+          "focusLine": 7
+        },
+        {
+          "count": 1,
+          "firstId": "c206878809769697:74",
+          "diagnostic": "SyntaxError: Expected double-quoted property name in JSON at position 8 (line 1 column 9)",
+          "verdict": "failure",
+          "consoleNN": "fail",
+          "focusLine": 8
+        }
+      ],
+      "input": {
+        "bytes": 57011,
+        "tokens": 17215
+      },
+      "packet": {
+        "bytes": 8588,
+        "tokens": 2957,
+        "byteExact": true
+      },
+      "firstLinesTokens": 1314,
+      "oneRead": {
+        "event": 74,
+        "id": "c206878809769697:74",
+        "indexTokens": 142,
+        "requestTokens": 17,
+        "responseTokens": 215,
+        "tokens": 374
+      },
+      "modelCheck": {
+        "uniqueInputs": 2,
+        "verdictEquivalent": 100,
+        "consoleEquivalent": 100
+      }
+    },
+    {
+      "key": "http",
+      "name": "API tests",
+      "setup": "We passed fixed status codes to real Node assertions: 99 simulated HTTP 503 responses and one 401. No network calls were made.",
+      "events": 100,
+      "exitCode": 1,
+      "replay": "https://balanov.github.io/chunk-fold/?case=http",
+      "permalink": "https://balanov.github.io/chunk-fold/results/#http",
+      "source": "https://github.com/Balanov/chunk-fold/blob/836f6b71d5854f927132cfa2fce7414d1293e2c3/incident/http.json",
+      "groups": [
+        {
+          "count": 99,
+          "firstId": "d4a6b6bbc6dc9bb7:1",
+          "diagnostic": "AssertionError [ERR_ASSERTION]: expected HTTP 200, received 503",
+          "verdict": "failure",
+          "consoleNN": "fail",
+          "focusLine": 9
+        },
+        {
+          "count": 1,
+          "firstId": "d4a6b6bbc6dc9bb7:8",
+          "diagnostic": "AssertionError [ERR_ASSERTION]: expected HTTP 200, received 401",
+          "verdict": "failure",
+          "consoleNN": "fail",
+          "focusLine": 9
+        }
+      ],
+      "input": {
+        "bytes": 61770,
+        "tokens": 19198
+      },
+      "packet": {
+        "bytes": 8643,
+        "tokens": 2988,
+        "byteExact": true
+      },
+      "firstLinesTokens": 1998,
+      "oneRead": {
+        "event": 8,
+        "id": "d4a6b6bbc6dc9bb7:8",
+        "indexTokens": 160,
+        "requestTokens": 23,
+        "responseTokens": 230,
+        "tokens": 413
+      },
+      "modelCheck": {
+        "uniqueInputs": 2,
+        "verdictEquivalent": 100,
+        "consoleEquivalent": 100
+      }
+    },
+    {
+      "key": "gzip",
+      "name": "Archive checks",
+      "setup": "Node tried to decompress 99 plain-text buffers and one gzip buffer with its last eight bytes removed. All data was created in memory.",
+      "events": 100,
+      "exitCode": 1,
+      "replay": "https://balanov.github.io/chunk-fold/?case=gzip",
+      "permalink": "https://balanov.github.io/chunk-fold/results/#gzip",
+      "source": "https://github.com/Balanov/chunk-fold/blob/836f6b71d5854f927132cfa2fce7414d1293e2c3/incident/gzip.json",
+      "groups": [
+        {
+          "count": 99,
+          "firstId": "f0e8d5e067d727eb:1",
+          "diagnostic": "Error: incorrect header check",
+          "verdict": "failure",
+          "consoleNN": "fail",
+          "focusLine": 1
+        },
+        {
+          "count": 1,
+          "firstId": "f0e8d5e067d727eb:92",
+          "diagnostic": "Error: unexpected end of file",
+          "verdict": "failure",
+          "consoleNN": "fail",
+          "focusLine": 1
+        }
+      ],
+      "input": {
+        "bytes": 54374,
+        "tokens": 18100
+      },
+      "packet": {
+        "bytes": 8499,
+        "tokens": 2970,
+        "byteExact": true
+      },
+      "firstLinesTokens": 1000,
+      "oneRead": {
+        "event": 92,
+        "id": "f0e8d5e067d727eb:92",
+        "indexTokens": 157,
+        "requestTokens": 22,
+        "responseTokens": 216,
+        "tokens": 395
+      },
+      "modelCheck": {
+        "uniqueInputs": 2,
+        "verdictEquivalent": 100,
+        "consoleEquivalent": 100
+      }
+    },
+    {
+      "key": "config",
+      "name": "Build settings",
+      "setup": "A small build configuration validator checked 99 settings objects without a region and one with an out-of-range port.",
+      "events": 100,
+      "exitCode": 1,
+      "replay": "https://balanov.github.io/chunk-fold/?case=config",
+      "permalink": "https://balanov.github.io/chunk-fold/results/#config",
+      "source": "https://github.com/Balanov/chunk-fold/blob/836f6b71d5854f927132cfa2fce7414d1293e2c3/incident/config.json",
+      "groups": [
+        {
+          "count": 99,
+          "firstId": "b7758082c8f84ea3:1",
+          "diagnostic": "Error: missing deployment region",
+          "verdict": "blocked",
+          "consoleNN": "fail",
+          "focusLine": 1
+        },
+        {
+          "count": 1,
+          "firstId": "b7758082c8f84ea3:47",
+          "diagnostic": "RangeError: port 70000 is outside 1..65535",
+          "verdict": "failure",
+          "consoleNN": "fail",
+          "focusLine": 6
+        }
+      ],
+      "input": {
+        "bytes": 56681,
+        "tokens": 17407
+      },
+      "packet": {
+        "bytes": 8552,
+        "tokens": 2962,
+        "byteExact": true
+      },
+      "firstLinesTokens": 1007,
+      "oneRead": {
+        "event": 47,
+        "id": "b7758082c8f84ea3:47",
+        "indexTokens": 154,
+        "requestTokens": 21,
+        "responseTokens": 216,
+        "tokens": 391
+      },
+      "modelCheck": {
+        "uniqueInputs": 2,
+        "verdictEquivalent": 100,
+        "consoleEquivalent": 100
+      }
+    },
+    {
+      "key": "urls",
+      "name": "URL validation",
+      "setup": "We used Node’s URL parser and URI decoder on 99 invalid URLs and one malformed encoded path. No links were fetched.",
+      "events": 100,
+      "exitCode": 1,
+      "replay": "https://balanov.github.io/chunk-fold/?case=urls",
+      "permalink": "https://balanov.github.io/chunk-fold/results/#urls",
+      "source": "https://github.com/Balanov/chunk-fold/blob/836f6b71d5854f927132cfa2fce7414d1293e2c3/incident/urls.json",
+      "groups": [
+        {
+          "count": 99,
+          "firstId": "03c875e8ab411069:1",
+          "diagnostic": "TypeError: Invalid URL",
+          "verdict": "failure",
+          "consoleNN": "fail",
+          "focusLine": 7
+        },
+        {
+          "count": 1,
+          "firstId": "03c875e8ab411069:61",
+          "diagnostic": "URIError: URI malformed",
+          "verdict": "failure",
+          "consoleNN": "fail",
+          "focusLine": 1
+        }
+      ],
+      "input": {
+        "bytes": 55777,
+        "tokens": 17493
+      },
+      "packet": {
+        "bytes": 8530,
+        "tokens": 2943,
+        "byteExact": true
+      },
+      "firstLinesTokens": 999,
+      "oneRead": {
+        "event": 61,
+        "id": "03c875e8ab411069:61",
+        "indexTokens": 148,
+        "requestTokens": 19,
+        "responseTokens": 199,
+        "tokens": 366
+      },
+      "modelCheck": {
+        "uniqueInputs": 2,
+        "verdictEquivalent": 100,
+        "consoleEquivalent": 100
+      }
+    }
+  ]
+}
