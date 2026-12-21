@@ -1,0 +1,56 @@
+name: Chunk Fold CI
+run-name: >-
+  ${{ (github.event_name == 'release' || github.event_name == 'workflow_dispatch') && 'Intentional pytest failures · Action demo' || 'Chunk Fold · project tests' }}
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  project:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Run project tests and emit JUnit
+        run: npm run test:ci
+      - name: Analyze this project's own report
+        if: ${{ !cancelled() }}
+        uses: ./
+        with:
+          report: test-results.xml
+
+  example:
+    name: Controlled failure · expect 3 failed tests in 2 patterns
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'release' && github.event.release.tag_name == 'v1')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Set up an isolated pytest runner
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --disable-pip-version-check --only-binary=:all: pytest==8.4.2
+      - name: Run intentionally failing tests (this step must stay red)
+        run: .venv/bin/python -m pytest -q --tb=short --junitxml=demo.xml examples/pytest_demo.py
+      - name: Summarize the report using the public Action
+        if: ${{ !cancelled() }}
+        uses: Balanov/chunk-fold@v1
+        with:
+          report: demo.xml
