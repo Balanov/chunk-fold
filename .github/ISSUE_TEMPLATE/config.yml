@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Repository page
+    url: https://github.com/Balanov/chunk-fold
+    about: The project page with the documentation, the releases and the run instructions.
