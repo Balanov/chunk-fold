@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="synthetic-workers" tests="4" failures="4" errors="0">
+    <testcase classname="workers" name="shard_1"><failure type="AssertionError">AssertionError: expected ready</failure></testcase>
+    <testcase classname="workers" name="shard_2"><failure type="AssertionError">AssertionError: expected ready</failure></testcase>
+    <testcase classname="workers" name="shard_3"><failure type="AssertionError">AssertionError: expected ready</failure></testcase>
+    <testcase classname="workers" name="schema"><failure type="TypeError">TypeError: invalid response schema</failure></testcase>
+  </testsuite>
+</testsuites>

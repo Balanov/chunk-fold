@@ -340,3 +340,16 @@ test('stdio accepts a real event handle and continues after rejecting an unrelat
   assert.equal(nonexistent.status, 2)
   assert.equal(nonexistent.stdout, '')
 })
+
+test('JUnit fixture folds three identical failures and keeps the differing fourth', async () => {
+  const { analyzeCI } = await import('./reports.mjs');
+  const report = analyzeCI(readFileSync(new URL('./fixtures/repeated-failures.xml', import.meta.url)), { details: true });
+  assert.equal(report.failedTests, 4);
+  assert.equal(report.groups.length, 2);
+  assert.deepEqual(report.groups.map(group => group.count), [3, 1]);
+  assert.equal(report.groups[0].variants.length, 1);
+  assert.equal(report.groups[0].variants[0].ids.length, 3);
+  assert.match(report.groups[1].variants[0].fields.join(' '), /TypeError: invalid response schema/);
+  assert.ok(report.groups[1].variants[0].ids[0].endsWith(':4'));
+  assert.ok(!report.groups[0].variants[0].ids.includes(report.groups[1].variants[0].ids[0]));
+});
