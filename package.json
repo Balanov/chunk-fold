@@ -100,7 +100,8 @@
     "incident/http.json",
     "incident/gzip.json",
     "incident/config.json",
-    "incident/urls.json"
+    "incident/urls.json",
+    "examples/ci-pytest.yml"
   ],
   "scripts": {
     "demo": "node triage.mjs demo",

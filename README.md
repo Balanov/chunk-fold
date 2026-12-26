@@ -209,3 +209,9 @@ node triage.mjs probe incident/workers.fold --console ../console-nn --python pyt
 If you find a mismatch, [report it](https://github.com/Balanov/chunk-fold/issues) with a minimal synthetic sample and Node version. Never post private logs or credentials.
 
 [License](LICENSE) · [Third-party notices](NOTICE)
+
+### Pytest workflow example
+
+[Copy the pytest workflow](examples/ci-pytest.yml). Its three intentional failed cases become **two patterns**: two timeout failures together, and one schema TypeError separately. There is also one passing and one skipped case. The pytest step intentionally remains red. The action uses an immutable commit SHA so reviewing a dependency pins the code that runs, instead of trusting a movable tag.
+
+With pytest installed, reproduce offline from the repository root: `python -m pytest --junitxml=demo.xml examples/pytest_demo.py` (expected exit 1), then `node triage.mjs ci demo.xml`. Workflow setup still needs the ordinary checkout and pytest installation; the demo and analysis make no external requests.
