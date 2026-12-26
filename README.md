@@ -209,3 +209,7 @@ node triage.mjs probe incident/workers.fold --console ../console-nn --python pyt
 If you find a mismatch, [report it](https://github.com/Balanov/chunk-fold/issues) with a minimal synthetic sample and Node version. Never post private logs or credentials.
 
 [License](LICENSE) · [Third-party notices](NOTICE)
+
+### Compact CI groups
+
+`node triage.mjs ci incident/workers.fold --format json` prints a JSON array of groups with `key`, `count`, `ids`, and `firstDifferingEvent` (null when there is only one exact variant). Keys are the first reusable event ID of each group. Input format is detected automatically for this option; other --format values still select the input parser. The default remains the existing full JSON analysis object.
