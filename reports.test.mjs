@@ -275,3 +275,20 @@ test('CLI reads .fold and raw JSONL directly, filters successes and returns reus
   )
   assert.equal(run('ci', 'incident/workers.fold', '--format', 'bad').status, 2)
 })
+
+test('explicit JSON format emits one compact object per group with reusable IDs', () => {
+  const run = (...args) => spawnSync(process.execPath, ['triage.mjs', ...args], { cwd: import.meta.dirname, encoding: 'utf8' });
+  const original = run('ci', 'incident/workers.fold');
+  const compact = run('ci', 'incident/workers.fold', '--format', 'json');
+  assert.equal(compact.status, 0, compact.stderr);
+  assert.equal(compact.stderr, '');
+  const groups = JSON.parse(compact.stdout);
+  assert.ok(Array.isArray(groups));
+  assert.equal(groups.length, 2);
+  assert.deepEqual(groups.map(group => group.count), JSON.parse(original.stdout).groups.map(group => group.count));
+  assert.deepEqual(groups.map(group => group.ids.length), [99, 1]);
+  assert.equal(groups[1].ids[0], '84f6dd7c731c41c6:30');
+  assert.equal(new Set(groups.flatMap(group => group.ids)).size, 100);
+  assert.ok(groups.every(group => group.key === group.ids[0]));
+  for (const group of groups) if (group.firstDifferingEvent !== null) assert.ok(group.ids.includes(group.firstDifferingEvent));
+});
