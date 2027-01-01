@@ -1,0 +1,21 @@
+# Intentional failures: this teaching workflow remains red while Chunk Fold summarizes them.
+name: Pytest with Chunk Fold
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install the demo test runner
+        run: python3 -m pip install pytest==8.4.2
+      - name: Run the intentionally failing demo
+        run: python3 -m pytest --junitxml=demo.xml examples/pytest_demo.py
+      - name: Summarize repeated failures
+        if: ${{ !cancelled() }}
+        uses: Balanov/chunk-fold@4de4085132dec3b5c1b71737bab9f8553445172e
+        with:
+          report: demo.xml
