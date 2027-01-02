@@ -59,7 +59,14 @@ async function main() {
     const stat = statSync(file)
     if (!stat.isFile() || stat.size > MAX) throw Error('Expected a regular report of at most 4 MiB')
     const { analyzeCI } = await import('./reports.mjs')
-    process.stdout.write(wire(analyzeCI(readFileSync(file), values)))
+    const result = analyzeCI(readFileSync(file), { ...values, format: values.format === 'json' ? 'auto' : values.format })
+    const output = values.format === 'json' ? result.groups.map(group => ({
+      key: group.variants[0].ids[0],
+      count: group.count,
+      ids: group.variants.flatMap(variant => variant.ids),
+      firstDifferingEvent: group.variants[1]?.ids[0] ?? null,
+    })) : result
+    process.stdout.write(wire(output))
     return
   }
   const { positionals, values } = parseArgs({

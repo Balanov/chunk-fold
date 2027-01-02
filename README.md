@@ -215,3 +215,7 @@ If you find a mismatch, [report it](https://github.com/Balanov/chunk-fold/issues
 [Copy the pytest workflow](examples/ci-pytest.yml). Its three intentional failed cases become **two patterns**: two timeout failures together, and one schema TypeError separately. There is also one passing and one skipped case. The pytest step intentionally remains red. The action uses an immutable commit SHA so reviewing a dependency pins the code that runs, instead of trusting a movable tag.
 
 With pytest installed, reproduce offline from the repository root: `python -m pytest --junitxml=demo.xml examples/pytest_demo.py` (expected exit 1), then `node triage.mjs ci demo.xml`. Workflow setup still needs the ordinary checkout and pytest installation; the demo and analysis make no external requests.
+
+### Compact CI groups
+
+`node triage.mjs ci incident/workers.fold --format json` prints a JSON array of groups with `key`, `count`, `ids`, and `firstDifferingEvent` (null when there is only one exact variant). Keys are the first reusable event ID of each group. Input format is detected automatically for this option; other --format values still select the input parser. The default remains the existing full JSON analysis object.

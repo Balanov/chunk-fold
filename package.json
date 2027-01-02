@@ -1,6 +1,6 @@
 {
   "name": "chunk-fold",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Find the one different failure in 100 logs. Fold repeated stacks losslessly and retrieve the original event by ID. Runs locally.",
   "author": "Anton Balanov (https://github.com/Balanov/)",
   "license": "Apache-2.0",
@@ -101,7 +101,8 @@
     "incident/gzip.json",
     "incident/config.json",
     "incident/urls.json",
-    "examples/ci-pytest.yml"
+    "examples/ci-pytest.yml",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "demo": "node triage.mjs demo",
